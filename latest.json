@@ -1,7 +1,7 @@
 {
   "version": "1.2.17",
-  "pub_date": "2026-11-30T17:05:19.649Z",
-  "notes": "Neritium 1.2.17\n\n## Changes\n\n- ci(release): build the macOS dmg and iOS on macos-14; complete partial releases on re-run",
+  "pub_date": "2026-11-30T17:14:43.215Z",
+  "notes": "Neritium 1.2.17\n\n## Changes\n\n- ci(release): move both macOS jobs to the Intel macos-13 pool\n- ci(release): build the macOS dmg and iOS on macos-14; complete partial releases on re-run",
   "assets": {
     "android": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.apk",
@@ -10,18 +10,18 @@
     },
     "linux-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.AppImage",
-      "sha256": "867be0879cc5da1779c1613ee27d9d01b8c5d503b8b09656620bfcb38a1d5519",
-      "size": 186624566
+      "sha256": "f9e8c0db1a05d4b4adaa8747e04b1261ca4800b44e5204329afd1470dfa0041e",
+      "size": 186624549
     },
     "linux-x64-deb": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.deb",
-      "sha256": "4440489fce84451344fa11c3caefd1d4c44843c49e5bb240fe0ef9ce413cfd94",
-      "size": 140219560
+      "sha256": "19bf2a8323fe5ad87264c37f714b9cf3465f29ca9e853586098ae334a1d1273e",
+      "size": 140219672
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-Setup-1.2.17.exe",
-      "sha256": "020ec0989052ac6da5b11391c12f63ecc0414b1a76dad255b532055f1157175b",
-      "size": 154429767
+      "sha256": "b4b7e48e37430bb8e06afa2359bccf207d75d9d7ed532473c5283939f777bdea",
+      "size": 154429653
     }
   }
 }
