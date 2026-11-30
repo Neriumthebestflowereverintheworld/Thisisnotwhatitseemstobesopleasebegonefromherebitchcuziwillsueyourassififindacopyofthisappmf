@@ -1,37 +1,27 @@
 {
-  "version": "1.2.4",
-  "pub_date": "2026-11-29T11:33:09.801Z",
-  "notes": "Neritium 1.2.4\n\nci: windows upload reads D:/w/out (actions ignore the run working-directory)\n\nChecksums: https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.4/SHA256SUMS.txt",
+  "version": "1.2.15",
+  "pub_date": "2026-11-30T14:34:30.929Z",
+  "notes": "Neritium 1.2.15\n\n## Changes\n\n- ci(release): decouple the update-manifest publish from the starving macOS runners\n- ci(release): find the notes anchor even when a version bump was folded into a feature commit\n- ci: mirror the manifest pointer to the legacy releases repo\n- ci: merge the release guard into the prepare job's existing condition (duplicate if key)\n- ci(release): publish from the build mirror only\n- fix(player): real fullscreen on Windows, radio survives YouTube's soft throttle\n- feat(access): client-side region/VPN gate with self-removal\n- feat(api): block Russia/Belarus and VPN exit networks at the edge\n- fix(i18n): add missing settings.notifications.* strings\n- fix(updater): wait for process creation before quitting\n- feat(activity): Discord embedded activity; neutral dark theme\n- ci: full history checkout so release notes can span versions\n- fix: repair package.json escape corruption from the version bump\n- feat(announcements): /announce broadcasts into the app; discord invite button\n- feat(release): full change list in release notes; updater always relaunches\n- feat(bot): single /announce command, all others removed\n- feat(lyrics): lrclib word-level sync from its lyricsfile\n- feat(notifications): in-app notification system with sound\n- revert(ui): restore pre-warm-palette themes; dark retinted violet instead of zinc\n- fix(bot): changelog posted exactly once per version\n- fix(updater): log every install step to updates/install.log\n- feat(bot): URL allowlist — user-facing messages only link official surfaces\n- fix(bot): one downloads card with every platform, no per-release spam",
   "assets": {
-    "macos-arm64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.4/Neritium-1.2.4-arm64.dmg",
-      "sha256": "d9780a72464c458471ee8398b7c651c6bafcbfed4402cb6aad5bfbe6cea31dbf",
-      "size": 188096297
-    },
     "android": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.4/Neritium-1.2.4.apk",
-      "sha256": "a724c3570ac9c0b17ee78bc5b48186c8506a4dc6a5e7926a78503121af96e67f",
-      "size": 8119219
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.15/Neritium-1.2.15.apk",
+      "sha256": "cebe82437a4d88c9225ad572058b4bf127929f716708d16f9309db3a58561e21",
+      "size": 8135115
     },
     "linux-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.4/Neritium-1.2.4.AppImage",
-      "sha256": "243c7fecff08281e70b769ed118609b3f146284d951b709febaff38a4085e027",
-      "size": 186903552
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.15/Neritium-1.2.15.AppImage",
+      "sha256": "971d4905665413df56fb49b12c3bfd0dbab477ca1745b43965ef0a617b0cb41c",
+      "size": 186916168
     },
     "linux-x64-deb": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.4/Neritium-1.2.4.deb",
-      "sha256": "6ef0f6bf8cdd4b411a586a692a9f04462c216fe70b003cbad8c027567f284475",
-      "size": 140443496
-    },
-    "macos-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.4/Neritium-1.2.4.dmg",
-      "sha256": "4d67565f80664883223f2349cc87f670212a97f36365d86ec369d4df962eedf1",
-      "size": 191967912
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.15/Neritium-1.2.15.deb",
+      "sha256": "dec131c5cf4634e58e850cbe297d6c7d7ed9ac29b07741ecb9815d9dd5a1d965",
+      "size": 140440520
     },
     "windows-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.4/Neritium-Setup-1.2.4.exe",
-      "sha256": "430ab058724ee5aa759e6711b2b081e3b9de4a7fd9bd0d504743600e89d4702d",
-      "size": 154651442
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.15/Neritium-Setup-1.2.15.exe",
+      "sha256": "fede90f32bd2c0375b8de93fcbaafc25c0a27796c650ea930e5b907a732c4a55",
+      "size": 154665329
     }
   }
 }
