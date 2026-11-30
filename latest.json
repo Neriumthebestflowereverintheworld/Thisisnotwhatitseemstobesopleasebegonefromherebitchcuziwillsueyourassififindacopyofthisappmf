@@ -1,6 +1,6 @@
 {
   "version": "1.2.17",
-  "pub_date": "2026-11-30T18:34:57.661Z",
+  "pub_date": "2026-11-30T18:35:37.992Z",
   "notes": "Neritium 1.2.17\n\n## Changes\n\n- chore(site): ship a _redirects SPA fallback so share routes serve the shell\n- feat(share): share links land on neritium.xyz\n- ci(release): move both macOS jobs to the Intel macos-13 pool\n- ci(release): build the macOS dmg and iOS on macos-14; complete partial releases on re-run",
   "assets": {
     "android": {
@@ -20,8 +20,8 @@
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-Setup-1.2.17.exe",
-      "sha256": "7372b75020a6b81b7b87deb000652fff9ea9665f232108e287d3c06d90554b7a",
-      "size": 154427143
+      "sha256": "1b9007e98a455900e0f92f03f4deaa9e609ae487d002a9ae024408b7ae078af3",
+      "size": 154427221
     }
   }
 }
