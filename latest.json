@@ -1,7 +1,7 @@
 {
   "version": "1.2.17",
-  "pub_date": "2026-11-30T18:35:37.992Z",
-  "notes": "Neritium 1.2.17\n\n## Changes\n\n- chore(site): ship a _redirects SPA fallback so share routes serve the shell\n- feat(share): share links land on neritium.xyz\n- ci(release): move both macOS jobs to the Intel macos-13 pool\n- ci(release): build the macOS dmg and iOS on macos-14; complete partial releases on re-run",
+  "pub_date": "2026-11-30T19:56:31.276Z",
+  "notes": "Neritium 1.2.17\n\n## Changes\n\n- chore(tui): ignore local node_modules\n- feat(tui): terminal player, published to npm as neritium-tui\n- chore(site): ship a _redirects SPA fallback so share routes serve the shell\n- feat(share): share links land on neritium.xyz\n- ci(release): move both macOS jobs to the Intel macos-13 pool\n- ci(release): build the macOS dmg and iOS on macos-14; complete partial releases on re-run",
   "assets": {
     "android": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.apk",
@@ -10,18 +10,18 @@
     },
     "linux-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.AppImage",
-      "sha256": "338727a18e960ef521d5ab8fd3b67ccd741adc9ab40b7913922c6ac6c2522e9f",
-      "size": 186628521
+      "sha256": "2d561483f93fa10cf7ccfd8b1d276de7c9d727fce7191c3396af70324b8a8ad1",
+      "size": 186628540
     },
     "linux-x64-deb": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.deb",
-      "sha256": "35abbb2e683dff716246442693cd24f1ea990a46b0d41f3d4e2e5b8fb7e35178",
-      "size": 140219088
+      "sha256": "b5b8b458f80ac6bc7d221beb38b1ae05d4f99794a81e35826ca6880460461902",
+      "size": 140219072
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-Setup-1.2.17.exe",
-      "sha256": "1b9007e98a455900e0f92f03f4deaa9e609ae487d002a9ae024408b7ae078af3",
-      "size": 154427221
+      "sha256": "fa3dfb9c0e7ad80a17b81c135f0d756e2ca45928a86d5e7475850666f653106d",
+      "size": 154427166
     }
   }
 }
