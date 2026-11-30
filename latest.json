@@ -1,27 +1,27 @@
 {
-  "version": "1.2.15",
-  "pub_date": "2026-11-30T14:34:30.929Z",
-  "notes": "Neritium 1.2.15\n\n## Changes\n\n- ci(release): decouple the update-manifest publish from the starving macOS runners\n- ci(release): find the notes anchor even when a version bump was folded into a feature commit\n- ci: mirror the manifest pointer to the legacy releases repo\n- ci: merge the release guard into the prepare job's existing condition (duplicate if key)\n- ci(release): publish from the build mirror only\n- fix(player): real fullscreen on Windows, radio survives YouTube's soft throttle\n- feat(access): client-side region/VPN gate with self-removal\n- feat(api): block Russia/Belarus and VPN exit networks at the edge\n- fix(i18n): add missing settings.notifications.* strings\n- fix(updater): wait for process creation before quitting\n- feat(activity): Discord embedded activity; neutral dark theme\n- ci: full history checkout so release notes can span versions\n- fix: repair package.json escape corruption from the version bump\n- feat(announcements): /announce broadcasts into the app; discord invite button\n- feat(release): full change list in release notes; updater always relaunches\n- feat(bot): single /announce command, all others removed\n- feat(lyrics): lrclib word-level sync from its lyricsfile\n- feat(notifications): in-app notification system with sound\n- revert(ui): restore pre-warm-palette themes; dark retinted violet instead of zinc\n- fix(bot): changelog posted exactly once per version\n- fix(updater): log every install step to updates/install.log\n- feat(bot): URL allowlist — user-facing messages only link official surfaces\n- fix(bot): one downloads card with every platform, no per-release spam",
+  "version": "1.2.16",
+  "pub_date": "2026-11-30T15:24:13.320Z",
+  "notes": "Neritium 1.2.16\n\n## Changes\n\n- feat: English-only app (i18n removed); one-click update install\n- ci(release): decouple the update-manifest publish from the starving macOS runners\n- ci(release): find the notes anchor even when a version bump was folded into a feature commit\n- ci: mirror the manifest pointer to the legacy releases repo\n- ci: merge the release guard into the prepare job's existing condition (duplicate if key)\n- ci(release): publish from the build mirror only",
   "assets": {
     "android": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.15/Neritium-1.2.15.apk",
-      "sha256": "cebe82437a4d88c9225ad572058b4bf127929f716708d16f9309db3a58561e21",
-      "size": 8135115
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.16/Neritium-1.2.16.apk",
+      "sha256": "00dec05e9c84d4b453424ee2f3ea93659ed68dd53c72720cc855a92a28da02b0",
+      "size": 7841475
     },
     "linux-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.15/Neritium-1.2.15.AppImage",
-      "sha256": "971d4905665413df56fb49b12c3bfd0dbab477ca1745b43965ef0a617b0cb41c",
-      "size": 186916168
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.16/Neritium-1.2.16.AppImage",
+      "sha256": "9d8e380c32dac999be9f1fb397d12fa58be95cbb55fb40e532120b647f5f3fda",
+      "size": 186620481
     },
     "linux-x64-deb": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.15/Neritium-1.2.15.deb",
-      "sha256": "dec131c5cf4634e58e850cbe297d6c7d7ed9ac29b07741ecb9815d9dd5a1d965",
-      "size": 140440520
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.16/Neritium-1.2.16.deb",
+      "sha256": "47f4c9411360ac8127e3528f5da1dad25de1e5f20a6ffb8b92ee11c4e61e8c3c",
+      "size": 140219924
     },
     "windows-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.15/Neritium-Setup-1.2.15.exe",
-      "sha256": "fede90f32bd2c0375b8de93fcbaafc25c0a27796c650ea930e5b907a732c4a55",
-      "size": 154665329
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.16/Neritium-Setup-1.2.16.exe",
+      "sha256": "f9cbeb5e721a417901f08d733c0c91703a66407b534bade9d58a757c1f504850",
+      "size": 154432580
     }
   }
 }
