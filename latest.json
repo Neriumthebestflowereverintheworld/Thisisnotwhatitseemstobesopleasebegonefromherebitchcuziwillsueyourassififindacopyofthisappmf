@@ -1,8 +1,13 @@
 {
   "version": "1.2.22",
-  "pub_date": "2026-12-02T19:57:12.677Z",
+  "pub_date": "2026-12-02T20:01:56.355Z",
   "notes": "Neritium 1.2.22\n\n## Changes\n\n- perf: bound retained cover art and idle wakeups\n- feat: smart queue ordering and reliable silent update install",
   "assets": {
+    "macos-arm64": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-1.2.22-arm64.dmg",
+      "sha256": "c69b2b66665790a2edcd21b200cbb1cb61e13ed9f4c18dbbb6302bd0d004ecb8",
+      "size": 187848400
+    },
     "ios": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-1.2.22-unsigned.ipa",
       "sha256": "4eb2cbfe2eb978e19ba2c68fb4bff115bd2ec7906cd06a3b960764b28e2dba26",
@@ -22,6 +27,11 @@
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-1.2.22.deb",
       "sha256": "95e3c833a499eee60a5890d1a25ff01146abdc7cbed6650b3596117801a7245f",
       "size": 140223432
+    },
+    "macos-x64": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-1.2.22.dmg",
+      "sha256": "953bfd2e85bd373f5daa11e3a5c426583e432bcdf07ff1f14270c9667e1895c3",
+      "size": 191724984
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-Setup-1.2.22.exe",
