@@ -1,6 +1,6 @@
 {
   "version": "1.2.22",
-  "pub_date": "2026-12-02T19:55:36.280Z",
+  "pub_date": "2026-12-02T19:57:12.677Z",
   "notes": "Neritium 1.2.22\n\n## Changes\n\n- perf: bound retained cover art and idle wakeups\n- feat: smart queue ordering and reliable silent update install",
   "assets": {
     "ios": {
@@ -22,6 +22,11 @@
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-1.2.22.deb",
       "sha256": "95e3c833a499eee60a5890d1a25ff01146abdc7cbed6650b3596117801a7245f",
       "size": 140223432
+    },
+    "windows-x64": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-Setup-1.2.22.exe",
+      "sha256": "6adcac7d3cdf13b763dc39cf9548efefe37a7a4207ce0222d6f4f0abfc70fe31",
+      "size": 154433370
     }
   }
 }
