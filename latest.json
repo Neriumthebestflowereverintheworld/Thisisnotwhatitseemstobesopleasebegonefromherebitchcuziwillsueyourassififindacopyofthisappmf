@@ -1,12 +1,12 @@
 {
   "version": "1.2.22",
-  "pub_date": "2026-12-02T20:24:12.890Z",
+  "pub_date": "2026-12-02T20:30:01.827Z",
   "notes": "Neritium 1.2.22\n\n## Changes\n\n- vps: backend moves to its own workspace folder (Documents/neritium-backend)",
   "assets": {
     "macos-arm64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-1.2.22-arm64.dmg",
-      "sha256": "c69b2b66665790a2edcd21b200cbb1cb61e13ed9f4c18dbbb6302bd0d004ecb8",
-      "size": 187848400
+      "sha256": "7955896cbd5c7a1299e9e4376f54eab6ca930f0336fb3040bc5f2fb7679d2025",
+      "size": 187848680
     },
     "ios": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-1.2.22-unsigned.ipa",
@@ -30,8 +30,8 @@
     },
     "macos-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-1.2.22.dmg",
-      "sha256": "953bfd2e85bd373f5daa11e3a5c426583e432bcdf07ff1f14270c9667e1895c3",
-      "size": 191724984
+      "sha256": "0a9690ce67b5a886fc040eaf2b8a336e7c232f41ce15d18f13facf3541616d58",
+      "size": 191724882
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-Setup-1.2.22.exe",
