@@ -1,6 +1,6 @@
 {
   "version": "1.2.22",
-  "pub_date": "2026-12-02T20:23:08.044Z",
+  "pub_date": "2026-12-02T20:24:12.890Z",
   "notes": "Neritium 1.2.22\n\n## Changes\n\n- vps: backend moves to its own workspace folder (Documents/neritium-backend)",
   "assets": {
     "macos-arm64": {
@@ -35,8 +35,8 @@
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.22/Neritium-Setup-1.2.22.exe",
-      "sha256": "6adcac7d3cdf13b763dc39cf9548efefe37a7a4207ce0222d6f4f0abfc70fe31",
-      "size": 154433370
+      "sha256": "3baf2f17fa071528f5f20b71ee318428e270c8e3efcd948092bdb1915f9ba76b",
+      "size": 154433511
     }
   }
 }
