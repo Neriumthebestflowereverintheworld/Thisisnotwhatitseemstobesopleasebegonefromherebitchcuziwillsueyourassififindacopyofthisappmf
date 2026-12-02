@@ -1,6 +1,6 @@
 {
   "version": "1.2.17",
-  "pub_date": "2026-12-02T13:25:37.183Z",
+  "pub_date": "2026-12-02T13:28:26.399Z",
   "notes": "Neritium 1.2.17\n\n## Changes\n\n- ci: refresh the update manifest after every asset change\n- vps: collapse the backend into one dependency-free server.js\n- android: mirror URL inside each block (pluginManagement cannot see top-level vals)\n- android: pluginManagement before plugins block (kts rule); ios: drop SDK-removed suggestedInvocationPhrase\n- api.neritium.xyz everywhere, plain-JS vps files, CI runner + android fixes\n- vps: self-hosted backend bundle (api, party, playlists, bot, voice host)\n- feat(home): rework homepage into speed dial + mixes fan + top 4 dashboard\n- fix(tui): resumable audio download so tracks never skip early\n- fix(tui): buffered playback, frame integrity on legacy consoles\n- fix(tui): readable layout on legacy Windows consoles and wide terminals\n- feat(tui): keyboard-first player, drop the Neritium API host dependency\n- fix(tui): run the CLI through junctions, npx caches and symlinked installs\n- chore(tui): scrub private links and the full license text from the npm tarball\n- chore(tui): ignore local node_modules\n- feat(tui): terminal player, published to npm as neritium-tui\n- chore(site): ship a _redirects SPA fallback so share routes serve the shell\n- feat(share): share links land on neritium.xyz\n- ci(release): move both macOS jobs to the Intel macos-13 pool\n- ci(release): build the macOS dmg and iOS on macos-14; complete partial releases on re-run",
   "assets": {
     "macos-arm64": {
@@ -35,8 +35,8 @@
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-Setup-1.2.17.exe",
-      "sha256": "5f933519ad0fb208379d7875b383351c3290937b25bd639d97df6ea65735cbcd",
-      "size": 154431270
+      "sha256": "462f64eba7ae0fad27ceede22f942fcb7091b7309385462a50b34692c4a0a45c",
+      "size": 154431278
     }
   }
 }
