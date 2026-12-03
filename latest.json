@@ -1,6 +1,6 @@
 {
   "version": "1.2.17",
-  "pub_date": "2026-12-03T10:48:31.436Z",
+  "pub_date": "2026-12-03T10:48:51.747Z",
   "notes": "Neritium 1.2.17\n\nvps: rename the backend folder to backend/",
   "assets": {
     "macos-arm64": {
@@ -35,8 +35,8 @@
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-Setup-1.2.17.exe",
-      "sha256": "a07aa260d40812619f6e6a11277e2f09bca7c654ba0fa8c7fc3cf51bcc91b104",
-      "size": 154433977
+      "sha256": "cba4fc0727c90e3b4db73c9188ea1530b75cfd00c6fb04f675830eea9b643d98",
+      "size": 154434032
     }
   }
 }
