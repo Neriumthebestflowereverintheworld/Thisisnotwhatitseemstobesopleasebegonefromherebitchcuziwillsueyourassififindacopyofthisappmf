@@ -1,12 +1,12 @@
 {
   "version": "1.2.17",
-  "pub_date": "2026-12-03T10:53:06.759Z",
+  "pub_date": "2026-12-03T10:53:30.110Z",
   "notes": "Neritium 1.2.17\n\nvps: rename the backend folder to backend/",
   "assets": {
     "macos-arm64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17-arm64.dmg",
-      "sha256": "2e562172e767391afef2c61dec90b3335631eda741905a554f1e88bbff70a8c6",
-      "size": 187847561
+      "sha256": "37960d9c343d227540f7e9770056a90bea3822c1cf0456cc89fe62551bf77ede",
+      "size": 187847611
     },
     "ios": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17-unsigned.ipa",
@@ -30,8 +30,8 @@
     },
     "macos-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.dmg",
-      "sha256": "b3a7120d4076a571b7b6ae986d4a475f8a315b0d9ce2af7172cb5bcec7a4ae30",
-      "size": 191721767
+      "sha256": "d356df68cf616bb21b37f8baf7d5d178170d837f51e1356d1602c324d0b89c93",
+      "size": 191721723
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-Setup-1.2.17.exe",
