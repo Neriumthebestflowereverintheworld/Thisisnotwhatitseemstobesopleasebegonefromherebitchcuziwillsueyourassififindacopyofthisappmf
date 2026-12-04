@@ -1,6 +1,6 @@
 {
   "version": "1.2.24",
-  "pub_date": "2026-12-04T20:57:06.638Z",
+  "pub_date": "2026-12-04T20:59:27.835Z",
   "notes": "Neritium 1.2.24\n\n## Changes\n\n- feat: notification bell in the phone dock\n- fix: player view usability on phones",
   "assets": {
     "macos-arm64": {
@@ -10,8 +10,8 @@
     },
     "ios": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24-unsigned.ipa",
-      "sha256": "63a87d85a3bb9cf492656fc1c7844037025dbbc5ba0c13a5744d005f6a5ae99a",
-      "size": 5353409
+      "sha256": "a4493d8974ed215552e530aff1039eb4ba418d0f0476b4112d0f42e3c3417dbb",
+      "size": 5356354
     },
     "android": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24.apk",
@@ -20,13 +20,13 @@
     },
     "linux-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24.AppImage",
-      "sha256": "9204d63cdd73031ccb5186334c3adfdf804d4bd634e3129214b066ea84e719c2",
-      "size": 186620773
+      "sha256": "d63bd965d9f1bc9a2d48f951bf86b225759905636418941cba7dd80998d4aebf",
+      "size": 186624840
     },
     "linux-x64-deb": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24.deb",
-      "sha256": "8688fe72deee365d65808fcdbb341352bd7ea0d7656c706f3faf93ea94bda9ae",
-      "size": 140219596
+      "sha256": "c82df2394e2dd24b67e50cd2ca9cfca1d5b2b8868ee0c31a0fab3582121b1d0a",
+      "size": 140218592
     },
     "macos-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24.dmg",
