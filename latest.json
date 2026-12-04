@@ -1,6 +1,6 @@
 {
   "version": "1.2.27",
-  "pub_date": "2026-12-04T22:43:04.727Z",
+  "pub_date": "2026-12-04T22:44:59.733Z",
   "notes": "Neritium 1.2.27\n\n## Changes",
   "assets": {
     "ios": {
@@ -22,6 +22,11 @@
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.deb",
       "sha256": "224b6f7bd8fac9b57f2e7ad75d9c7a9b83aa71f077e015ad7679a52917ae3451",
       "size": 140230792
+    },
+    "windows-x64": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-Setup-1.2.27.exe",
+      "sha256": "1960ca31564737d467c06f0d9663a443e40431a3cea8abd8db3e010cb517d58a",
+      "size": 154434126
     }
   }
 }
