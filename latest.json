@@ -1,42 +1,27 @@
 {
-  "version": "1.2.28",
-  "pub_date": "2026-12-04T21:48:43.285Z",
-  "notes": "Neritium 1.2.28\n\n## Changes\n\n- fix: downloads card survives transient Discord outages",
+  "version": "1.2.29",
+  "pub_date": "2026-12-04T22:05:26.310Z",
+  "notes": "Neritium 1.2.29\n\n## Changes\n\n- fix: radio keeps playing instead of dying after a few songs",
   "assets": {
-    "macos-arm64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28-arm64.dmg",
-      "sha256": "771132ac27ecc34cf2d5ff13f1f8c9af7868f1cfbc8bac21b4983b5c752cb0bb",
-      "size": 187827312
-    },
     "ios": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28-unsigned.ipa",
-      "sha256": "8977016db2a8f20b74cf562b8471beb78a618aaa6c36f9d169d8a01d94117a1c",
-      "size": 5355165
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29-unsigned.ipa",
+      "sha256": "0da987d7e8fc56d700ddbd92921f14b815b2ff5316505ba54cf0d5d881c24a69",
+      "size": 5354589
     },
     "android": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28.apk",
-      "sha256": "db855ac6d981b3e24f6a4eb774e76f4da1e5509ba593135a7a5ca0585d699268",
-      "size": 7837351
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29.apk",
+      "sha256": "65b78772859712422c59b990c3001a0def232f03f3e14a5b664c4f092b2d6ead",
+      "size": 7836775
     },
     "linux-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28.AppImage",
-      "sha256": "9b6f701527917941f1d31716edfd40a21ced1a6650b5a6c1041afec52e52ca87",
-      "size": 186624839
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29.AppImage",
+      "sha256": "09b6ff0a4112ca206926d2410c00f87517f19114ec5f5831bc09690909cc7b83",
+      "size": 186620909
     },
     "linux-x64-deb": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28.deb",
-      "sha256": "5e30ef7e526a26a4f53a528528c13c5f64924515325acfe2fcb366b25c2c535c",
-      "size": 140216960
-    },
-    "macos-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28.dmg",
-      "sha256": "51380a8cb89b1f4866f7bc0ea187d852199cd5fcd9e041aeab9bd4b9cce8833c",
-      "size": 191719728
-    },
-    "windows-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-Setup-1.2.28.exe",
-      "sha256": "13b646aa8e89a19bf94030fd1352c68ea6c2320fb9500ead88b8d4c4d44572b4",
-      "size": 154426396
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29.deb",
+      "sha256": "ee9dd86931de26b787c058b57907ab59d2a65ff753443190543fc6daa309acde",
+      "size": 140216840
     }
   }
 }
