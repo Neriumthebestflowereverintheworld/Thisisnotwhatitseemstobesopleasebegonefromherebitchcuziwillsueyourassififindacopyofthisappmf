@@ -1,8 +1,13 @@
 {
   "version": "1.2.24",
-  "pub_date": "2026-12-04T20:49:38.699Z",
+  "pub_date": "2026-12-04T20:50:10.404Z",
   "notes": "Neritium 1.2.24\n\n## Changes\n\n- fix: player view usability on phones",
   "assets": {
+    "ios": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24-unsigned.ipa",
+      "sha256": "63a87d85a3bb9cf492656fc1c7844037025dbbc5ba0c13a5744d005f6a5ae99a",
+      "size": 5353409
+    },
     "android": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24.apk",
       "sha256": "3a4c8744d2cad105b233895fc8ae915c526d5b2c31dca34b08efc5e8e1464022",
