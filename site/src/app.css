@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/*
+ * Dark, cinematic sleeve language in the product's warm palette: deep
+ * espresso canvas, burnt-orange signal, peach highlight, lavender ink.
+ * The display scale and glow are the site's marketing surface on top of the
+ * app's own design language. Dark is the deliberate default: music is a
+ * night product and the app's fullscreen player is dark.
+ */
+@theme {
+  --color-canvas: #400d01;
+  --color-surface: #4d1604;
+  --color-elevated: #5a1e08;
+  --color-panel: #8c391b;
+  --color-line: rgba(228, 225, 238, 0.16);
+  --color-ink: #e4e1ee;
+  --color-ink-soft: rgba(228, 225, 238, 0.74);
+  --color-signal: #d56528;
+  --color-signal-hot: #e19d82;
+
+  --font-sans: "Geist", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Display scale for the marketing surface (the app UI keeps 44/32/22/15). */
+  --text-hero: clamp(3.25rem, 7.2vw, 6.5rem);
+  --text-hero--line-height: 0.94;
+  --text-hero--letter-spacing: -0.045em;
+  --text-display: clamp(2.1rem, 4.4vw, 3.4rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-title: clamp(1.35rem, 2.2vw, 1.85rem);
+  --text-title--line-height: 1.15;
+  --text-lede: clamp(1.05rem, 1.5vw, 1.3rem);
+  --text-lede--line-height: 1.55;
+  --text-body: 15px;
+  --text-body--line-height: 1.7;
+  --text-meta: 13px;
+  --text-meta--line-height: 1.5;
+
+  --radius-control: 12px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  --ease-sleeve: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+  a {
+    color: inherit;
+    text-underline-offset: 3px;
+  }
+  a[href],
+  button,
+  summary {
+    cursor: pointer;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* The sleeve edge: state encoded, not decoration.
+     solid = playing, dimmed = paused, absent = idle. */
+  .sleeve-edge {
+    background: linear-gradient(90deg, var(--color-signal), var(--color-signal-hot));
+    transition: opacity 280ms var(--ease-sleeve);
+  }
+  .sleeve-edge[data-state="playing"] {
+    opacity: 1;
+  }
+  .sleeve-edge[data-state="paused"] {
+    opacity: 0.34;
+  }
+  .sleeve-edge[data-state="idle"] {
+    opacity: 0;
+  }
+
+  /* One glow, reserved for the floating now-playing layer and the cover
+     art (elevation of the two elements that float over the page). */
+  .glow-float {
+    box-shadow:
+      0 30px 90px -30px rgba(20, 3, 0, 0.85),
+      0 0 90px -24px rgba(213, 101, 40, 0.32);
+  }
+
+  /* Peach-to-signal text accent for one phrase per screen (hierarchy). */
+  .text-gradient {
+    background: linear-gradient(94deg, var(--color-signal-hot) 0%, var(--color-signal) 55%, var(--color-ink) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .section-pad {
+    padding-top: clamp(4.5rem, 9vw, 8.5rem);
+    padding-bottom: clamp(4.5rem, 9vw, 8.5rem);
+  }
+
+  /* Scroll reveal: subtle lift, once, MOTION 2. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  .reveal.shown {
+    opacity: 1;
+    transform: none;
+    transition: opacity 620ms var(--ease-sleeve), transform 620ms var(--ease-sleeve);
+  }
+}

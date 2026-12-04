@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Assistant integration (App Actions + long-press shortcuts).
+
+     The PLAY_MUSIC capability is what makes "Hey Google, play <song> on
+     Neritium" work: the Assistant resolves the spoken music name into the
+     built-in intent and deep-links MainActivity with neritium://play?id=<name>.
+     The id reaches the renderer through the normal deeplink channel, where it
+     is searched and played (DeeplinkHandler "search" case). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <capability android:name="actions.intent.PLAY_MUSIC">
+        <!-- implicit VIEW on neritium://play resolves MainActivity through the
+             scheme intent-filter, so debug (app.neritium.android.debug) and
+             release builds both work without hardcoding a package name -->
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="neritium://play">
+            <parameter
+                android:name="musicName"
+                android:key="id" />
+        </intent>
+    </capability>
+</shortcuts>

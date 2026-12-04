@@ -1,0 +1,14 @@
+{
+  "name": "neritium-voice-host",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node dist/voice-host.js"
+  },
+  "dependencies": {
+    "@discordjs/voice": "^0.19.0",
+    "discord.js": "^14.25.1",
+    "prism-media": "^1.3.5",
+    "sodium-native": "^4.3.1"
+  }
+}

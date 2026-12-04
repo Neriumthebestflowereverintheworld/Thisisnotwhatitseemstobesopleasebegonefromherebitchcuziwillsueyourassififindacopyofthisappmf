@@ -1,0 +1,23 @@
+name = "liner-shared-playlists"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+[vars]
+# The shared-playlist Worker has no JWT secret of its own: it authenticates by
+# calling the API's /v1/me with the caller's bearer token. That must be the SAME
+# API the app signs into, or every request comes back 401.
+PRIMARY_API_URL = "https://api.neritium.xyz"
+
+# Both Workers live on the same workers.dev zone, so a plain fetch() back to the
+# API hostname is rejected with Cloudflare error 1042 (loop protection). The
+# service binding is how this Worker talks to the API; PRIMARY_API_URL is only
+# used as the logical URL (service bindings route by binding, not by host).
+[[services]]
+binding = "PRIMARY_API"
+service = "liner-api"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "liner"
+database_id = "3e8cf84c-da67-4c76-bda6-851ab92ff7a2"
+migrations_dir = "migrations"

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neritium — logo</title>
+<style>
+  :root {
+    --paper: #e4e1ee;
+    --hi: #f4f2f8;
+    --ink: #400d01;
+    --rust: #d56528;
+    --apricot: #e19d82;
+    --soft: rgba(64, 13, 1, 0.58);
+    --hair: rgba(64, 13, 1, 0.14);
+    --sans: "Geist", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: "Geist Mono", "SF Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 14px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 940px; margin: 0 auto; padding: 48px 28px 72px; }
+
+  header { display: grid; gap: 18px; }
+  .brandline { display: flex; align-items: center; gap: 11px; }
+  .brandline svg { width: 30px; height: 30px; }
+  .brandline .name { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+  h1 { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; max-width: 24ch; }
+  .lede { margin: 0; max-width: 56ch; font-size: 16px; line-height: 1.5; }
+  .lede span { color: var(--soft); }
+
+  section { margin-top: 52px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 10px; border-bottom: 1px solid var(--hair); }
+  .head h2 { margin: 0; font-size: 13px; font-weight: 600; }
+  .head p { margin: 0; font-size: 12.5px; color: var(--soft); max-width: 44ch; text-align: right; }
+  .note { margin: 12px 0 0; font-size: 12.5px; color: var(--soft); max-width: 62ch; }
+
+  .row { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
+  figure { margin: 0; display: grid; gap: 7px; justify-items: center; }
+  figcaption { font-size: 11.5px; color: var(--soft); text-align: center; line-height: 1.35; }
+  .card { width: 148px; height: 148px; border-radius: 6px; background: var(--hi); display: grid; place-items: center; }
+  .card.tall { height: auto; padding: 22px 0; }
+  .card.dark { background: var(--ink); }
+  .card svg { width: 104px; height: 104px; display: block; }
+  .card img { width: 104px; height: 104px; display: block; object-fit: contain; }
+
+  .sizes { display: flex; align-items: flex-end; gap: 22px; margin-top: 20px; }
+  .sizes figure { gap: 9px; }
+  .sizes svg { display: block; }
+  .sizes .p { font: 11px/1 var(--mono); color: var(--soft); }
+
+  table { margin-top: 18px; border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 8px 14px 8px 0; font-size: 12.5px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  th { font-weight: 600; width: 34%; }
+  td { color: var(--soft); font-family: var(--mono); font-size: 12px; }
+  td.t { font-family: var(--sans); font-size: 12.5px; }
+
+  .lockup { display: flex; align-items: center; gap: 13px; margin-top: 20px; }
+  .lockup svg { width: 44px; height: 44px; }
+  .lockup .name { font-size: 33px; font-weight: 600; letter-spacing: -0.022em; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="m" d="M286.1 169 L616.1 169 L681.3 536.2 L806.1 169 L971.1 169 L737.9 855 L572.9 855 L451.1 169 L217.9 855 L52.9 855Z"/>
+  <path id="m-bold" d="M286.1 169 L650.1 169 L688.1 466.1 L789.1 169 L971.1 169 L737.9 855 L555.9 855 L468.1 169 L234.9 855 L52.9 855Z"/>
+  <path id="m-light" d="M286.1 169 L566.1 169 L678.5 617.9 L831.1 169 L971.1 169 L737.9 855 L597.9 855 L426.1 169 L192.9 855 L52.9 855Z"/>
+  <path id="m64" d="M18.22 11.08 L38.35 11.08 L42.33 33.48 L49.94 11.08 L60 11.08 L45.78 52.92 L35.71 52.92 L28.29 11.08 L14.06 52.92 L4 52.92Z"/>
+</defs></svg>
+
+<div class="page">
+  <header>
+    <div class="brandline">
+      <svg viewBox="0 0 1024 1024"><use href="#m" fill="#400d01"/></svg>
+      <span class="name">neritium</span>
+    </div>
+    <h1>A sheared N with its counters actually open.</h1>
+    <p class="lede">Same parallelogram, same 18.8° lean, same footprint as <code>image.png</code>. The difference is the two cuts: they were 83 and 114 wide by 95 deep, which left the mark 97% solid. Opened to the edges they become the letter's counters, and the weight drops by a third. <span>One path, no curves, no gradients.</span></p>
+  </header>
+
+  <section>
+    <div class="head"><h2>Before / after</h2><p>The silhouette changed; the outline did not.</p></div>
+    <div class="row">
+      <figure>
+        <div class="card"><img src="image.png" alt="Previous mark"></div>
+        <figcaption>image.png<br>97% ink · stems 46% of width</figcaption>
+      </figure>
+      <figure>
+        <div class="card"><svg viewBox="0 0 1024 1024"><use href="#m" fill="#400d01"/></svg></div>
+        <figcaption>image.svg<br>67% ink · stems 24%</figcaption>
+      </figure>
+      <figure>
+        <div class="card dark"><svg viewBox="0 0 1024 1024"><use href="#m" fill="#e4e1ee"/></svg></div>
+        <figcaption>on maroon<br>#E4E1EE</figcaption>
+      </figure>
+      <figure>
+        <div class="card"><svg viewBox="0 0 1024 1024"><use href="#m" fill="#d56528"/></svg></div>
+        <figcaption>accent<br>#D56528</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>In the app</h2><p>No background of its own: white on the dark chrome, accent on the icon variants.</p></div>
+    <div class="row" style="align-items:center;gap:22px;background:var(--ink);border-radius:6px;padding:18px 20px">
+      <svg viewBox="0 0 64 64" width="32" height="32"><use href="#m64" fill="#ffffff"/></svg>
+      <span style="font:600 20px/1 var(--sans);letter-spacing:-.02em;color:var(--paper)">neritium</span>
+      <span style="flex:1"></span>
+      <svg viewBox="0 0 64 64" width="26" height="26"><use href="#m64" fill="#1f9e6b"/></svg>
+      <svg viewBox="0 0 64 64" width="26" height="26"><use href="#m64" fill="#4f5bb8"/></svg>
+      <svg viewBox="0 0 64 64" width="26" height="26"><use href="#m64" fill="#2e7fa8"/></svg>
+      <svg viewBox="0 0 64 64" width="26" height="26"><use href="#m64" fill="#f97316"/></svg>
+      <svg viewBox="0 0 64 64" width="26" height="26"><use href="#m64" fill="#a78bfa"/></svg>
+    </div>
+    <p class="note">The launcher icons keep a tile because a store icon needs one; inside the product the mark is drawn straight onto the chrome.</p>
+    <div class="row">
+      <figure><div class="card" style="width:96px;height:96px;background:none"><img src="../public/icon.png" alt="" style="width:96px;height:96px"></div><figcaption>icon.png</figcaption></figure>
+      <figure><div class="card" style="width:96px;height:96px;background:none"><img src="../public/icon-maskable.png" alt="" style="width:96px;height:96px"></div><figcaption>icon-maskable.png</figcaption></figure>
+      <figure><div class="card" style="width:96px;height:96px;background:none"><img src="../build/icons/48x48.png" alt="" style="width:48px;height:48px"></div><figcaption>48 px</figcaption></figure>
+      <figure><div class="card" style="width:96px;height:96px;background:none"><img src="../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" alt="" style="width:96px;height:96px"></div><figcaption>round</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Weights</h2><p>One weight for the logo. The others exist so a small or a large use can be tuned without redrawing.</p></div>
+    <div class="row">
+      <figure><div class="card"><svg viewBox="0 0 1024 1024"><use href="#m-light" fill="#400d01"/></svg></div><figcaption>light · stem 140<br>58% ink</figcaption></figure>
+      <figure><div class="card"><svg viewBox="0 0 1024 1024"><use href="#m" fill="#400d01"/></svg></div><figcaption>regular · stem 165<br>67% ink — ship this</figcaption></figure>
+      <figure><div class="card"><svg viewBox="0 0 1024 1024"><use href="#m-bold" fill="#400d01"/></svg></div><figcaption>bold · stem 182<br>72% ink</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Sizes</h2><p>The counters stay open to 16 px, so no separate small-size cut is needed.</p></div>
+    <div class="sizes">
+      <figure><svg viewBox="0 0 1024 1024" width="72" height="72"><use href="#m" fill="#400d01"/></svg><span class="p">72</span></figure>
+      <figure><svg viewBox="0 0 1024 1024" width="48" height="48"><use href="#m" fill="#400d01"/></svg><span class="p">48</span></figure>
+      <figure><svg viewBox="0 0 1024 1024" width="32" height="32"><use href="#m" fill="#400d01"/></svg><span class="p">32</span></figure>
+      <figure><svg viewBox="0 0 1024 1024" width="24" height="24"><use href="#m" fill="#400d01"/></svg><span class="p">24</span></figure>
+      <figure><svg viewBox="0 0 1024 1024" width="16" height="16"><use href="#m" fill="#400d01"/></svg><span class="p">16</span></figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Construction</h2><p>Everything below is derived from the path in <code>image.svg</code>.</p></div>
+    <table>
+      <tr><th>Canvas</th><td>1024 × 1024</td></tr>
+      <tr><th>Ink box</th><td class="t">x 52.9–971.1, y 169–855 (914.2 × 686)</td></tr>
+      <tr><th>Shear</th><td class="t">0.340 per unit of height — 18.8° from vertical</td></tr>
+      <tr><th>Unsheared body</th><td>685 × 686</td></tr>
+      <tr><th>Stem</th><td class="t">165 — 24.1% of the body width, both uprights</td></tr>
+      <tr><th>Diagonal band</th><td class="t">165 measured horizontally, ≈ 147 perpendicular</td></tr>
+      <tr><th>Counters</th><td class="t">open: upper right (u 330–520 at the top edge), lower left (u 165–520 at the bottom edge)</td></tr>
+      <tr><th>Edges</th><td class="t">flat, miter joins, no radius anywhere</td></tr>
+    </table>
+    <p class="note">The previous file left 56–114 px of slack between the strokes and the edges. That is where the bulk came from: a mark at 97% of its own box has nowhere to breathe, so at small sizes it turns into a brick.</p>
+  </section>
+
+  <section>
+    <div class="head"><h2>Lockup</h2><p>Mark at the cap height of the name.</p></div>
+    <div class="lockup">
+      <svg viewBox="0 0 1024 1024"><use href="#m" fill="#400d01"/></svg>
+      <span class="name">neritium</span>
+    </div>
+  </section>
+</div>
+</body>
+</html>

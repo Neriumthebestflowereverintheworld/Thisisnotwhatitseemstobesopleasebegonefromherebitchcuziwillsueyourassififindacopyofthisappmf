@@ -1,0 +1,169 @@
+{
+  "name": "@neritium/client",
+  "license": "SEE LICENSE IN LICENSE",
+  "version": "1.2.28",
+  "type": "module",
+  "private": true,
+  "description": "Neritium Music Player",
+  "author": {
+    "name": "hkamori",
+    "email": "support@neritium.xyz"
+  },
+  "desktopName": "neritium",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/inject-oauth-env.mjs && tsc -b && vite build",
+    "bundle:publish": "pnpm --dir ../updater bundle:publish",
+    "signer:build": "node ../signer/scripts/build-wasm.mjs",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "electron:build": "node scripts/inject-oauth-env.mjs && node scripts/clean-electron-cache.mjs && tsc -b && vite build && electron-builder",
+    "electron:build:linux": "node scripts/inject-oauth-env.mjs && tsc -b && vite build && electron-builder --linux --publish never",
+    "electron:build:appx": "node scripts/inject-oauth-env.mjs && node scripts/windows-store-package.mjs && tsc -b && vite build && electron-builder --win --x64 --publish never --config build/windows-store.json",
+    "electron:build:win": "node scripts/inject-oauth-env.mjs && node scripts/windows-signing.mjs && node scripts/clean-electron-cache.mjs && pnpm native:build && tsc -b && vite build && electron-builder --win --publish never --config build/windows-signing.json && node scripts/verify-windows-signature.mjs",
+    "electron:build:mac": "node scripts/inject-oauth-env.mjs && tsc -b && vite build && electron-builder --mac --publish never",
+    "native:build": "pnpm dlx node-gyp@latest rebuild --directory native/snap-preview && node scripts/verify-native-addon.cjs",
+    "dev:web": "vite --mode web",
+    "build:web": "node scripts/inject-oauth-env.mjs && tsc -b && vite build --mode web",
+    "dev:api": "pnpm --dir api-worker dev",
+    "stems:service": "node stems-service/src/server.js"
+  },
+  "build": {
+    "appId": "com.neritium.desktop",
+    "productName": "Neritium",
+    "executableName": "neritium",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Neritium",
+        "repo": "neritium-releases"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "protocols": [
+      {
+        "name": "Neritium",
+        "schemes": [
+          "neritium",
+          "liner"
+        ]
+      }
+    ],
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "native/snap-preview/build/Release/snap_preview.node"
+    ],
+    "linux": {
+      "executableName": "neritium",
+      "syncDesktopName": true,
+      "maintainer": "hkamori <support@neritium.xyz>",
+      "icon": "build/icons",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Audio"
+    },
+    "deb": {
+      "packageName": "neritium",
+      "artifactName": "neritium_${version}_${arch}.${ext}"
+    },
+    "appImage": {
+      "artifactName": "Neritium-${version}.${ext}"
+    },
+    "win": {
+      "executableName": "neritium",
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "artifactName": "Neritium-Setup-${version}.${ext}",
+      "allowToChangeInstallationDirectory": true,
+      "oneClick": false
+    },
+    "mac": {
+      "icon": "build/icon.png",
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "asarUnpack": [
+      "native/**/*.node"
+    ],
+    "asar": true,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    }
+  },
+  "dependencies": {
+    "@braccato/core": "^1.4.0",
+    "@braccato/parsers": "^0.2.1",
+    "@mingcute/react": "^1.4.1",
+    "@solar-icons/react": "^1.1.1",
+    "@tanstack/react-virtual": "^3.13.23",
+    "@xhayper/discord-rpc": "^1.5.1",
+    "bgutils-js": "4.0.3",
+    "des.js": "^1.1.0",
+    "framer-motion": "^12.38.0",
+    "gsap": "^3.15.0",
+    "hash-wasm": "4.12.0",
+    "lottie-web": "^5.13.0",
+    "morphicons": "^1.7.1",
+    "next-themes": "^0.4.6",
+    "react": "19.2.4",
+    "react-apple-emojis": "^3.0.0",
+    "react-dom": "19.2.4",
+    "react-icons": "^5.6.0",
+    "react-router-dom": "^7.18.2",
+    "solar-icons": "^0.0.15",
+    "tar": "^7.5.22",
+    "youtubei.js": "18.1.0",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/tar": "^7.0.87",
+    "@vitejs/plugin-react": "^6.0.5",
+    "electron": "^44.0.0",
+    "electron-builder": "^26.15.3",
+    "eslint": "^9",
+    "javascript-obfuscator": "^5.10.1",
+    "jsdom": "^30.0.1",
+    "tailwindcss": "^4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5",
+    "vite": "^8.2.1",
+    "vite-plugin-electron": "^1.1.1",
+    "vite-plugin-electron-renderer": "^1.0.0",
+    "vitest": "^4.1.9"
+  }
+}
