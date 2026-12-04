@@ -1,6 +1,6 @@
 {
   "version": "1.2.27",
-  "pub_date": "2026-12-04T21:34:45.842Z",
+  "pub_date": "2026-12-04T21:38:01.248Z",
   "notes": "Neritium 1.2.27\n\n## Changes\n\n- fix: desktop stem separation falls back to the backend",
   "assets": {
     "ios": {
@@ -22,6 +22,11 @@
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.deb",
       "sha256": "4a5e166e5d839dbad4e70789cb9f1e4e7e7e430467b17560677e28a1b82ae3f7",
       "size": 140219772
+    },
+    "windows-x64": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-Setup-1.2.27.exe",
+      "sha256": "17384ac68bcae8201c4ea7345d3dc61e4c1ebe068c36650092f27b66043666e0",
+      "size": 154428231
     }
   }
 }
