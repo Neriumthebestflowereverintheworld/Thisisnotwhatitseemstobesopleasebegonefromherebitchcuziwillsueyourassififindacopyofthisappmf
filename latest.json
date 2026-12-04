@@ -1,32 +1,17 @@
 {
   "version": "1.2.29",
-  "pub_date": "2026-12-04T22:07:08.778Z",
-  "notes": "Neritium 1.2.29\n\n## Changes\n\n- fix: radio keeps playing instead of dying after a few songs",
+  "pub_date": "2026-12-04T22:12:30.291Z",
+  "notes": "",
   "assets": {
-    "ios": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29-unsigned.ipa",
-      "sha256": "0da987d7e8fc56d700ddbd92921f14b815b2ff5316505ba54cf0d5d881c24a69",
-      "size": 5354589
+    "macos-arm64": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29-arm64.dmg",
+      "sha256": "8596fc68e7fe418fd6322da63bb2851be3776a1e197d6f1ebf0cc597a421eade",
+      "size": 187826378
     },
-    "android": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29.apk",
-      "sha256": "65b78772859712422c59b990c3001a0def232f03f3e14a5b664c4f092b2d6ead",
-      "size": 7836775
-    },
-    "linux-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29.AppImage",
-      "sha256": "09b6ff0a4112ca206926d2410c00f87517f19114ec5f5831bc09690909cc7b83",
-      "size": 186620909
-    },
-    "linux-x64-deb": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29.deb",
-      "sha256": "ee9dd86931de26b787c058b57907ab59d2a65ff753443190543fc6daa309acde",
-      "size": 140216840
-    },
-    "windows-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-Setup-1.2.29.exe",
-      "sha256": "487cca8b35e40fe8b464a462072565ff2171f9a94450a71e13d37974b59b2b3a",
-      "size": 154424339
+    "macos-x64": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29.dmg",
+      "sha256": "051820a66c944d5018ead3cf07de10999c12bf66376405344a48add9cf78c01b",
+      "size": 191719201
     }
   }
 }
