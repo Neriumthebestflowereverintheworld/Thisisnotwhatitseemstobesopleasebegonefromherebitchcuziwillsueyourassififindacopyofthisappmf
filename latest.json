@@ -1,6 +1,6 @@
 {
   "version": "1.2.26",
-  "pub_date": "2026-12-04T21:11:23.214Z",
+  "pub_date": "2026-12-04T21:13:18.056Z",
   "notes": "Neritium 1.2.26\n\n## Changes\n\n- feat: LyricFind lyrics provider\n- feat: notification bell in the phone dock",
   "assets": {
     "ios": {
@@ -22,6 +22,11 @@
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.26/Neritium-1.2.26.deb",
       "sha256": "efcfc176b6047c457310051af529e2e10e423ac1f8976f27d28d92470cf19a75",
       "size": 140222068
+    },
+    "windows-x64": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.26/Neritium-Setup-1.2.26.exe",
+      "sha256": "b060a350ccddc4bae1a872007ad935d0b5de6561584043c78a5cc8bb4c1e6d1d",
+      "size": 154428503
     }
   }
 }
