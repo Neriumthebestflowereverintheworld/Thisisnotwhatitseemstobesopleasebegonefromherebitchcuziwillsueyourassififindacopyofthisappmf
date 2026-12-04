@@ -1,42 +1,27 @@
 {
-  "version": "1.2.24",
-  "pub_date": "2026-12-04T21:04:30.559Z",
-  "notes": "Neritium 1.2.24\n\n## Changes\n\n- feat: notification bell in the phone dock\n- fix: player view usability on phones",
+  "version": "1.2.26",
+  "pub_date": "2026-12-04T21:11:23.214Z",
+  "notes": "Neritium 1.2.26\n\n## Changes\n\n- feat: LyricFind lyrics provider\n- feat: notification bell in the phone dock",
   "assets": {
-    "macos-arm64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24-arm64.dmg",
-      "sha256": "fd9e8d4ab5b8022b7058022dac2308b975c014a5a4b504f61b53b42c4361f711",
-      "size": 187820902
-    },
     "ios": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24-unsigned.ipa",
-      "sha256": "a4493d8974ed215552e530aff1039eb4ba418d0f0476b4112d0f42e3c3417dbb",
-      "size": 5356354
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.26/Neritium-1.2.26-unsigned.ipa",
+      "sha256": "d9ac45e6a3d6de3568b88d821b3b49065b1e16478932467f45b23109e4d683b1",
+      "size": 5355127
     },
     "android": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24.apk",
-      "sha256": "c6bb7ebb0d3c22835ed47fd75650d2a99421f1a2b3d31c519c8933138b9a59cc",
-      "size": 7838535
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.26/Neritium-1.2.26.apk",
+      "sha256": "508e01cd4fb625b4970dfa867c24a2c0cd8e1354cccbf5a3ff5376744c0aa3af",
+      "size": 7837311
     },
     "linux-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24.AppImage",
-      "sha256": "d63bd965d9f1bc9a2d48f951bf86b225759905636418941cba7dd80998d4aebf",
-      "size": 186624840
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.26/Neritium-1.2.26.AppImage",
+      "sha256": "411a45979fe60f498575c14037f174958ff8b729b6f8e515468f64ec7f5b046a",
+      "size": 186625024
     },
     "linux-x64-deb": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24.deb",
-      "sha256": "c82df2394e2dd24b67e50cd2ca9cfca1d5b2b8868ee0c31a0fab3582121b1d0a",
-      "size": 140218592
-    },
-    "macos-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-1.2.24.dmg",
-      "sha256": "bf202b3e229fdc4888558d13ae9752c314211153f943d80d7a227fa338aa8e63",
-      "size": 191722414
-    },
-    "windows-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.24/Neritium-Setup-1.2.24.exe",
-      "sha256": "0f3c277350649a238b12172e6060ad77f31cd60d2e7517c14285bac6401dc8ef",
-      "size": 154428885
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.26/Neritium-1.2.26.deb",
+      "sha256": "efcfc176b6047c457310051af529e2e10e423ac1f8976f27d28d92470cf19a75",
+      "size": 140222068
     }
   }
 }
