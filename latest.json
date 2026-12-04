@@ -1,7 +1,7 @@
 {
   "version": "1.2.17",
-  "pub_date": "2026-12-03T17:36:21.982Z",
-  "notes": "Neritium 1.2.17\n\n## Changes\n\n- fix: API failover, mobile speed/pitch, clearer nav bar, lyrics provider island removed, plain lyrics retry\n- vps: rename the backend folder to backend/\n- feat: smart queue ordering and reliable silent update install\n- fix: cache integrity, playback cost and updater install\n- ci: refresh the update manifest after every asset change\n- android: mirror URL inside each block (pluginManagement cannot see top-level vals)\n- android: pluginManagement before plugins block (kts rule); ios: drop SDK-removed suggestedInvocationPhrase\n- api.neritium.xyz everywhere, plain-JS vps files, CI runner + android fixes\n- vps: self-hosted backend bundle (api, party, playlists, bot, voice host)\n- feat(home): rework homepage into speed dial + mixes fan + top 4 dashboard\n- fix(tui): resumable audio download so tracks never skip early\n- fix(tui): buffered playback, frame integrity on legacy consoles\n- fix(tui): readable layout on legacy Windows consoles and wide terminals\n- feat(tui): keyboard-first player, drop the Neritium API host dependency\n- fix(tui): run the CLI through junctions, npx caches and symlinked installs\n- chore(tui): scrub private links and the full license text from the npm tarball\n- chore(tui): ignore local node_modules\n- feat(tui): terminal player, published to npm as neritium-tui\n- chore(site): ship a _redirects SPA fallback so share routes serve the shell\n- feat(share): share links land on neritium.xyz\n- ci(release): move both macOS jobs to the Intel macos-13 pool\n- ci(release): build the macOS dmg and iOS on macos-14; complete partial releases on re-run",
+  "pub_date": "2026-12-04T20:16:42.921Z",
+  "notes": "Neritium 1.2.17\n\n## Changes\n\n- feat: resilient pipeline, in-player source picker, self-healing audio cache, artist-spread radio\n- fix: API failover, mobile speed/pitch, clearer nav bar, lyrics provider island removed, plain lyrics retry\n- vps: rename the backend folder to backend/\n- feat: smart queue ordering and reliable silent update install\n- fix: cache integrity, playback cost and updater install\n- ci: refresh the update manifest after every asset change\n- android: mirror URL inside each block (pluginManagement cannot see top-level vals)\n- android: pluginManagement before plugins block (kts rule); ios: drop SDK-removed suggestedInvocationPhrase\n- api.neritium.xyz everywhere, plain-JS vps files, CI runner + android fixes\n- vps: self-hosted backend bundle (api, party, playlists, bot, voice host)\n- feat(home): rework homepage into speed dial + mixes fan + top 4 dashboard\n- fix(tui): resumable audio download so tracks never skip early\n- fix(tui): buffered playback, frame integrity on legacy consoles\n- fix(tui): readable layout on legacy Windows consoles and wide terminals\n- feat(tui): keyboard-first player, drop the Neritium API host dependency\n- fix(tui): run the CLI through junctions, npx caches and symlinked installs\n- chore(tui): scrub private links and the full license text from the npm tarball\n- chore(tui): ignore local node_modules\n- feat(tui): terminal player, published to npm as neritium-tui\n- chore(site): ship a _redirects SPA fallback so share routes serve the shell\n- feat(share): share links land on neritium.xyz\n- ci(release): move both macOS jobs to the Intel macos-13 pool\n- ci(release): build the macOS dmg and iOS on macos-14; complete partial releases on re-run",
   "assets": {
     "macos-arm64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17-arm64.dmg",
@@ -10,23 +10,23 @@
     },
     "ios": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17-unsigned.ipa",
-      "sha256": "a6038dd27f34778d160edb31250238b9ecd23fff6ba07750afab0a2598cbfb35",
-      "size": 5354529
+      "sha256": "5ac4408f585106d6affe2226549a892f743b61a88021fe6d66ee0974e79d1a5c",
+      "size": 5354486
     },
     "android": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.apk",
-      "sha256": "5f4007ca8d9a5606ef2c7c8843d0009c5ecdfb43f47f89fdda8921a326a62bff",
-      "size": 7836759
+      "sha256": "7319802f67035c1393bddb91f833b18aa7448fe549145d13061fd85e02305d02",
+      "size": 7836667
     },
     "linux-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.AppImage",
-      "sha256": "04979a1bfc83ff726d7948b48bc3444eba6c52e186805d6948bbf62180d08688",
-      "size": 186624871
+      "sha256": "e0a21995af8cbd510ae89311a1935ce76a8358673a95b0204552731f294eb04b",
+      "size": 186621017
     },
     "linux-x64-deb": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.deb",
-      "sha256": "37136ab4d1fd9fa569fb5ed302367a80515d15813045ff51959d3f3386576c87",
-      "size": 140222420
+      "sha256": "4c20b1543e4c2c2f268bb510dde372ac0e70a1036af67fbf95c290133d770ab3",
+      "size": 140220336
     },
     "macos-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.17/Neritium-1.2.17.dmg",
