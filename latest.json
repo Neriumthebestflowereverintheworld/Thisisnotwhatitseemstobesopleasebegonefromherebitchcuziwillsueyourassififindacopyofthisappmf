@@ -1,6 +1,6 @@
 {
   "version": "1.2.29",
-  "pub_date": "2026-12-04T22:05:26.310Z",
+  "pub_date": "2026-12-04T22:07:08.778Z",
   "notes": "Neritium 1.2.29\n\n## Changes\n\n- fix: radio keeps playing instead of dying after a few songs",
   "assets": {
     "ios": {
@@ -22,6 +22,11 @@
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-1.2.29.deb",
       "sha256": "ee9dd86931de26b787c058b57907ab59d2a65ff753443190543fc6daa309acde",
       "size": 140216840
+    },
+    "windows-x64": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.29/Neritium-Setup-1.2.29.exe",
+      "sha256": "487cca8b35e40fe8b464a462072565ff2171f9a94450a71e13d37974b59b2b3a",
+      "size": 154424339
     }
   }
 }
