@@ -1,0 +1,15 @@
+{
+  "name": "neritium-discord-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "register": "node scripts/register.mjs",
+    "kv": "wrangler kv namespace create BOT_STATE"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

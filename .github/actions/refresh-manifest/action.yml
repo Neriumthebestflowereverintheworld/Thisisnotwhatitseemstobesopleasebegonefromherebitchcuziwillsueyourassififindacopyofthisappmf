@@ -1,0 +1,116 @@
+name: "Refresh the update manifest"
+description: >-
+  Rebuilds latest.json + SHA256SUMS.txt from the assets currently on the
+  release (GitHub reports each asset's sha256 digest) and publishes them to
+  the releases repository and the legacy manifest mirror. Run after any job
+  that attaches or replaces release assets, or the manifest describes files
+  that are no longer on the release and clients fail checksum verification.
+
+inputs:
+  releases_repo:
+    description: "owner/name of the repository that holds the release artifacts"
+    required: true
+  token:
+    description: "token with contents:write on the releases repository"
+    required: true
+  version:
+    description: "release version, e.g. 1.2.17"
+    required: true
+  tag:
+    description: "release tag, e.g. v1.2.17"
+    required: true
+  mirror_token:
+    description: "optional token for the legacy manifest mirror repository"
+    required: false
+    default: ""
+  mirror_repo:
+    description: "optional owner/name of the legacy manifest mirror repository"
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Read the release and rebuild the manifest
+      shell: bash
+      run: |
+        set -euo pipefail
+        curl -sSf -H "Authorization: Bearer ${{ inputs.token }}" \
+          -H "Accept: application/vnd.github+json" \
+          "https://api.github.com/repos/${{ inputs.releases_repo }}/releases/tags/${{ inputs.tag }}" \
+          -o release.json
+        node scripts/build-latest-json.mjs \
+          --release-json release.json \
+          --version "${{ inputs.version }}" \
+          --repo "${{ inputs.releases_repo }}" \
+          --tag "${{ inputs.tag }}" \
+          --out latest.json
+
+    - name: Publish the manifest to the releases repository
+      shell: bash
+      run: |
+        set -euo pipefail
+        git clone --depth 1 "https://x-access-token:${{ inputs.token }}@github.com/${{ inputs.releases_repo }}.git" releases-repo
+        cp latest.json SHA256SUMS.txt releases-repo/
+        cd releases-repo
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add latest.json SHA256SUMS.txt
+        if git diff --cached --quiet; then
+          echo "latest.json already up to date"
+          exit 0
+        fi
+        git commit -m "release: ${{ inputs.tag }} (asset refresh)"
+        for attempt in 1 2 3; do
+          if git push; then
+            echo "manifest refreshed for ${{ inputs.tag }}"
+            exit 0
+          fi
+          echo "push failed (attempt ${attempt}); rebasing onto the releases branch"
+          git pull --rebase --autostash
+          sleep $((attempt * 3))
+        done
+        echo "could not publish latest.json" >&2
+        exit 1
+
+    - name: Update the checksum file on the release
+      uses: softprops/action-gh-release@v2
+      with:
+        repository: ${{ inputs.releases_repo }}
+        token: ${{ inputs.token }}
+        tag_name: ${{ inputs.tag }}
+        files: SHA256SUMS.txt
+
+    - name: Mirror the manifest pointer for existing installs
+      shell: bash
+      env:
+        MIRROR_TOKEN: ${{ inputs.mirror_token }}
+        MIRROR_REPO: ${{ inputs.mirror_repo }}
+      run: |
+        set -euo pipefail
+        if [ -z "${MIRROR_TOKEN:-}" ] || [ -z "${MIRROR_REPO:-}" ]; then
+          echo "No legacy manifest repo or token configured; skipping"
+          exit 0
+        fi
+        git clone --depth 1 "https://x-access-token:${MIRROR_TOKEN}@github.com/${MIRROR_REPO}.git" legacy-repo
+        cp latest.json SHA256SUMS.txt legacy-repo/
+        cd legacy-repo
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git add latest.json SHA256SUMS.txt
+        if git diff --cached --quiet; then
+          echo "legacy latest.json already up to date"
+          exit 0
+        fi
+        git commit -m "release: ${{ inputs.tag }} (asset refresh)"
+        for attempt in 1 2 3; do
+          if git push; then
+            echo "legacy manifest pointer updated for ${{ inputs.tag }}"
+            exit 0
+          fi
+          echo "push failed (attempt ${attempt}); rebasing"
+          git pull --rebase --autostash
+          sleep $((attempt * 3))
+        done
+        echo "could not update the legacy manifest pointer" >&2
+        exit 1

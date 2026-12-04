@@ -1,0 +1,21 @@
+{
+  "name": "@neritium/site",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build-legal.mjs && vite",
+    "build": "node scripts/build-legal.mjs && vite build",
+    "legal": "node scripts/build-legal.mjs",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "marked": "^18.3.0",
+    "svelte": "^5.28.0",
+    "tailwindcss": "^4.1.0",
+    "vite": "^6.3.0",
+    "vite-plugin-singlefile": "^2.2.0"
+  }
+}

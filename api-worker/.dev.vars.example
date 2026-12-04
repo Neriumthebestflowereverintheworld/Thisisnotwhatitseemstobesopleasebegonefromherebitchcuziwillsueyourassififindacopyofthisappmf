@@ -1,0 +1,20 @@
+# Copy to .dev.vars for `wrangler dev` and set the same values as Worker
+# secrets in production.
+SUPABASE_URL=https://YOUR_PROJECT.supabase.co
+SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+
+# At least 32 random characters, e.g. `openssl rand -base64 48`.
+# Changing it signs every user out.
+JWT_SECRET=replace-with-a-long-random-secret
+
+# Optional: enables Turnstile verification on login/register.
+# TURNSTILE_SECRET=your-turnstile-secret
+
+# Optional: Spicy Lyrics developer key (https://developers.spicylyrics.org).
+# Enables the word-level `spicy_lyrics` provider on /v1/tracks/:id/lyrics.
+# SPICY_LYRICS_API_KEY=sl_sk_your-secret-key
+
+# Optional: Discord account linking (Settings → Connections → Discord).
+# Register https://localhost:8787/v1/discord/callback as a test redirect.
+# DISCORD_CLIENT_ID=your-application-id
+# DISCORD_CLIENT_SECRET=your-oauth2-client-secret

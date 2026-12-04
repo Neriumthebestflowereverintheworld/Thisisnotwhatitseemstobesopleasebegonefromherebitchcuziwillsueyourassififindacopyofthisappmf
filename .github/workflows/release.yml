@@ -1,0 +1,770 @@
+name: Build & Release
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - mobile
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Public repository that holds build artifacts and latest.json. Source code
+  # never goes here. Set the repository variable to use a different one. A
+  # repository without RELEASES_REPO_TOKEN (build mirrors) publishes to itself
+  # with the workflow token instead.
+  RELEASES_REPO: ${{ secrets.RELEASES_REPO_TOKEN && (vars.RELEASES_REPO || 'Neritium/neritium-releases') || github.repository }}
+  # The desktop app talks to the Worker backend; the mobile jobs build the web
+  # renderer with the same values.
+  NERITIUM_API_URL: https://api.neritium.xyz
+  NERITIUM_COVERS_URL: https://covers.tryliner.fun
+
+# Build outputs are uploaded straight to the public release and `latest.json`
+# is written from that release's assets. Nothing is stored as a workflow
+# artifact: a release run produces ~1.5 GB of installers, which filled the
+# account's artifact storage and made every later upload fail.
+
+jobs:
+  prepare:
+    # Releases are built on the build mirror only; the public source repo
+    # never publishes artifacts (its publish token is intentionally absent).
+    if: github.repository != 'Neritium/neritium' && (startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/master' || github.ref == 'refs/heads/mobile')
+    name: Prepare release
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - name: Check the releases repository token
+        env:
+          RELEASES_TOKEN: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          RELEASES_REPO: ${{ env.RELEASES_REPO }}
+          THIS_REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$RELEASES_TOKEN" ] && [ "$RELEASES_REPO" != "$THIS_REPO" ]; then
+            echo "::error::RELEASES_REPO_TOKEN is not set. Add a fine-grained PAT with Contents: Read & Write on ${RELEASES_REPO}."
+            exit 1
+          fi
+          echo "Publishing artifacts to ${RELEASES_REPO}"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release version and tag
+        id: release
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/v* ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+            TAG="${GITHUB_REF_NAME}"
+          else
+            VERSION=$(node -p "require('./package.json').version")
+            TAG="v${VERSION}"
+          fi
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "Publishing ${TAG} to ${RELEASES_REPO}"
+
+      # A push to master publishes whatever version package.json says. Without
+      # this guard, a second push at the same version replaces the artifacts
+      # under an already-published version and no installed app ever sees it:
+      # the updater compares versions, not build timestamps.
+      - name: Refuse to republish an already published version
+        id: published
+        if: github.ref == 'refs/heads/master'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          latest=$(curl -fsSL "https://raw.githubusercontent.com/${RELEASES_REPO}/main/latest.json" || true)
+          if [ -z "$latest" ]; then
+            echo "No latest.json yet; this is the first release."
+            echo "previous=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          published=$(printf '%s' "$latest" | node -e '
+            let body = "";
+            process.stdin.on("data", (chunk) => (body += chunk));
+            process.stdin.on("end", () => {
+              try { process.stdout.write(String(JSON.parse(body).version || "")); }
+              catch { process.stdout.write(""); }
+            });
+          ')
+          if [ -z "$published" ]; then
+            echo "::warning::Could not read the published version; continuing."
+            echo "previous=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "previous=${published}" >> "$GITHUB_OUTPUT"
+          if [ "$published" = "$VERSION" ]; then
+            # A same-version push is refused only once every essential asset is
+            # already out. While a platform is missing (a starved runner, a
+            # partial first attempt), the run completes the release instead.
+            for asset in Neritium-Setup-${VERSION}.exe Neritium-${VERSION}.AppImage Neritium-${VERSION}.deb Neritium-${VERSION}.apk; do
+              if ! gh release view "v${VERSION}" --repo "$RELEASES_REPO" --json assets --jq '.assets[].name' 2>/dev/null | grep -qx "$asset"; then
+                echo "::warning::Version ${VERSION} is published but ${asset} is missing; completing the release."
+                exit 0
+              fi
+            done
+            echo "::error::Version ${VERSION} is fully published. Bump package.json before pushing to trigger an update."
+            exit 1
+          fi
+          echo "Published version is ${published}; releasing ${VERSION}."
+
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          TAG: ${{ steps.release.outputs.tag }}
+          VERSION: ${{ steps.release.outputs.version }}
+          PREVIOUS: ${{ steps.published.outputs.previous }}
+        run: |
+          set -euo pipefail
+          # Every release is kicked off by a "chore: bump version to X" commit;
+          # everything after the previous version's bump is this release's
+          # change list. Falls back to the last commit when no such commit is
+          # found (first run, squashed history, tag builds).
+          anchor=$(git log --pretty="%H %s" -60 | grep -m 1 -E "bump version to ${PREVIOUS}( |$)" | cut -d" " -f1 || true)
+          if [ -z "$anchor" ]; then
+            # Versions whose bump was folded into a feature commit have no
+            # dedicated bump commit; the last commit that changed the version
+            # string in package.json is the same boundary.
+            anchor=$(git log -1 --format=%H -S"\"version\": \"${PREVIOUS}\"" -- package.json || true)
+          fi
+          {
+            echo "Neritium ${VERSION}"
+            echo
+            if [ -n "$anchor" ]; then
+              echo "## Changes"
+              echo
+              git log --pretty="- %s" "${anchor}..HEAD" | grep -v "bump version to" || true
+              echo
+            else
+              echo "$(git log -1 --pretty=%s)"
+              echo
+            fi
+                  } > release-notes.md
+          if gh release view "$TAG" --repo "$RELEASES_REPO" >/dev/null 2>&1; then
+            gh release edit "$TAG" --repo "$RELEASES_REPO" --title "Neritium ${TAG}" --notes-file release-notes.md
+          else
+            gh release create "$TAG" --repo "$RELEASES_REPO" \
+              --title "Neritium ${TAG}" --notes-file release-notes.md
+          fi
+
+  build-linux:
+    name: Build Linux
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          # 10.34.x has a Windows regression in its child output streaming
+          # ("readStream must be readable" during postinstall)
+          version: 10.13.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Linux packages (AppImage & deb)
+        run: pnpm run electron:build:linux
+        env:
+          VITE_API_URL: ${{ env.NERITIUM_API_URL }}
+          VITE_COVERS_PROXY_URL: ${{ env.NERITIUM_COVERS_URL }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          VITE_PARTY_RELAY_URL: ${{ vars.VITE_PARTY_RELAY_URL }}
+          # Where the app's updater reads latest.json: the repo that publishes
+          # the artifacts, resolved from github.repository so the URL is never
+          # written into the source.
+          VITE_RELEASES_MANIFEST_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/latest.json
+
+      - name: Stage Linux assets
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          appimage=$(ls release/*.AppImage | head -n1)
+          deb=$(ls release/*.deb | head -n1)
+          test -n "$appimage" && test -n "$deb"
+          cp "$appimage" "out/Neritium-${VERSION}.AppImage"
+          cp "$deb" "out/Neritium-${VERSION}.deb"
+          ls -lh out
+
+      - name: Upload Linux assets
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: ${{ env.RELEASES_REPO }}
+          token: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          fail_on_unmatched_files: true
+          files: out/*
+
+  build-windows:
+    name: Build Windows
+    needs: prepare
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: D:\w
+    env:
+      # Azure Trusted Signing. Empty values mean the PFX route is used, or the
+      # installer ships unsigned. Configuring either route turns
+      # REQUIRE_WINDOWS_SIGNING on so an unsigned artifact cannot be published.
+      AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+      AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+      AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+      AZURE_SIGNING_PUBLISHER: ${{ vars.AZURE_SIGNING_PUBLISHER }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+      WINDOWS_CERTIFICATE_PUBLISHER: ${{ vars.WINDOWS_CERTIFICATE_PUBLISHER }}
+    steps:
+      - name: Enable long paths
+        # the android res tree exceeds MAX_PATH and checkout dies with
+        # "Filename too long" on Windows runners
+        working-directory: ${{ github.workspace }}
+        run: git config --system core.longpaths true
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Move source to a short path
+        # the 130-char repo name doubles into D:/a/<name>/<name>; MSBuild and
+        # node-gyp still die past 260 chars even with git long paths on
+        working-directory: ${{ github.workspace }}
+        shell: pwsh
+        run: |
+          robocopy "$env:GITHUB_WORKSPACE" "D:/w" /E /NFL /NDL /NJH /NJS /NP
+          if ($LASTEXITCODE -lt 8) { exit 0 } else { exit 1 }
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          # 10.34.x has a Windows regression in its child output streaming
+          # ("readStream must be readable" during postinstall)
+          version: 10.13.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure Windows signing
+        shell: pwsh
+        env:
+          WINDOWS_CERTIFICATE_BASE64: ${{ secrets.WINDOWS_CERTIFICATE_BASE64 }}
+          WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+          AZURE_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+        run: |
+          $pfx = $env:WINDOWS_CERTIFICATE_BASE64
+          $azure = $env:AZURE_ENDPOINT
+
+          if ($pfx -and $azure) {
+            throw "Configure either WINDOWS_CERTIFICATE_BASE64 or the AZURE_SIGNING_* settings, not both."
+          }
+
+          if ($pfx) {
+            if ([string]::IsNullOrWhiteSpace($env:WINDOWS_CERTIFICATE_PASSWORD)) {
+              throw "WINDOWS_CERTIFICATE_PASSWORD is required when WINDOWS_CERTIFICATE_BASE64 is set."
+            }
+
+            $certPath = Join-Path $env:RUNNER_TEMP "neritium-code-signing.pfx"
+            [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($pfx))
+
+            $cert = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($certPath, $env:WINDOWS_CERTIFICATE_PASSWORD)
+
+            "WINDOWS_CERTIFICATE_PATH=$certPath" | Out-File -FilePath $env:GITHUB_ENV -Append
+            "WIN_CSC_KEY_PASSWORD=$env:WINDOWS_CERTIFICATE_PASSWORD" | Out-File -FilePath $env:GITHUB_ENV -Append
+            "REQUIRE_WINDOWS_SIGNING=1" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+            # A self-signed PFX is a real signature but not a trusted chain.
+            # Verify it cryptographically, and say plainly that SmartScreen
+            # will still show an unknown publisher.
+            if ($cert.Subject -eq $cert.Issuer) {
+              "WINDOWS_ALLOW_UNTRUSTED_SIGNATURE=1" | Out-File -FilePath $env:GITHUB_ENV -Append
+              Write-Host "::warning::The signing certificate is self-signed. The installer will be signed, but Windows will still show an unknown publisher until the certificate chains to a trusted root."
+            }
+
+            Write-Host "Windows signing: PFX certificate $($cert.Subject)"
+          } elseif ($azure) {
+            "REQUIRE_WINDOWS_SIGNING=1" | Out-File -FilePath $env:GITHUB_ENV -Append
+            Write-Host "Windows signing: Azure Trusted Signing - an unsigned artifact will fail this job."
+          } else {
+            Write-Host "::warning::No Windows signing certificate configured - the installer will be unsigned and Windows will show an unknown publisher."
+          }
+
+      - name: Build Windows installer (NSIS)
+        run: pnpm run electron:build:win
+        env:
+          VITE_API_URL: ${{ env.NERITIUM_API_URL }}
+          VITE_COVERS_PROXY_URL: ${{ env.NERITIUM_COVERS_URL }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          VITE_PARTY_RELAY_URL: ${{ vars.VITE_PARTY_RELAY_URL }}
+          # Where the app's updater reads latest.json: the repo that publishes
+          # the artifacts, resolved from github.repository so the URL is never
+          # written into the source.
+          VITE_RELEASES_MANIFEST_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/latest.json
+
+      - name: Verify native snap preview add-on is packaged
+        shell: pwsh
+        run: |
+          $addon = "release/win-unpacked/resources/app.asar.unpacked/native/snap-preview/build/Release/snap_preview.node"
+          if (-not (Test-Path $addon)) { throw "snap_preview.node missing from the package: $addon" }
+          Write-Host "ok: $addon ($((Get-Item $addon).Length) bytes)"
+          node scripts/verify-native-addon.cjs $addon
+
+      - name: Stage Windows installer
+        shell: pwsh
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $installer = Get-ChildItem release/*.exe |
+            Where-Object { $_.Name -notlike "*__uninstaller*" } |
+            Select-Object -First 1
+          if (-not $installer) { throw "no installer in release/" }
+          Copy-Item $installer.FullName "out/Neritium-Setup-$env:VERSION.exe"
+          Get-ChildItem out
+
+      - name: Upload Windows asset
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: ${{ env.RELEASES_REPO }}
+          token: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          fail_on_unmatched_files: true
+          files: D:/w/out/*
+
+      - name: Remove Windows signing certificate
+        if: always()
+        shell: pwsh
+        run: |
+          if ($env:WINDOWS_CERTIFICATE_PATH -and (Test-Path $env:WINDOWS_CERTIFICATE_PATH)) {
+            Remove-Item -LiteralPath $env:WINDOWS_CERTIFICATE_PATH -Force
+          }
+
+  build-macos:
+    name: Build macOS
+    needs: prepare
+    # macos-13 was retired on 2025-12-04 and its jobs stopped being picked up
+    # entirely. macos-15-intel is the supported Intel replacement (available
+    # until 2027); electron-builder cross-compiles the arm64 dmg/zip targets
+    # on it just like before.
+    runs-on: macos-15-intel
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          # 10.34.x has a Windows regression in its child output streaming
+          # ("readStream must be readable" during postinstall)
+          version: 10.13.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build macOS packages (DMG & ZIP)
+        run: pnpm run electron:build:mac
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+          VITE_API_URL: ${{ env.NERITIUM_API_URL }}
+          VITE_COVERS_PROXY_URL: ${{ env.NERITIUM_COVERS_URL }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          VITE_PARTY_RELAY_URL: ${{ vars.VITE_PARTY_RELAY_URL }}
+          # Where the app's updater reads latest.json: the repo that publishes
+          # the artifacts, resolved from github.repository so the URL is never
+          # written into the source.
+          VITE_RELEASES_MANIFEST_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/latest.json
+
+      - name: Stage macOS assets
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          for dmg in release/*.dmg; do
+            case "$(basename "$dmg")" in
+              *arm64*) cp "$dmg" "out/Neritium-${VERSION}-arm64.dmg" ;;
+              *) cp "$dmg" "out/Neritium-${VERSION}.dmg" ;;
+            esac
+          done
+          ls -lh out
+
+      - name: Upload macOS assets
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: ${{ env.RELEASES_REPO }}
+          token: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          fail_on_unmatched_files: true
+          files: out/*
+
+      # The dmg assets changed on the release; the manifest must describe the
+      # files that are actually downloadable or every client fails checksum
+      # verification.
+      - name: Refresh the update manifest
+        uses: ./.github/actions/refresh-manifest
+        with:
+          releases_repo: ${{ env.RELEASES_REPO }}
+          token: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          version: ${{ needs.prepare.outputs.version }}
+          tag: ${{ needs.prepare.outputs.tag }}
+          mirror_token: ${{ secrets.MANIFEST_MIRROR_TOKEN }}
+          mirror_repo: ${{ vars.LEGACY_RELEASES_REPO }}
+
+  build-android:
+    name: Build Android
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v4
+
+      # Cache ~/.gradle between runs so most builds never touch Maven Central
+      # (GitHub runners share egress IPs and Central rate-limits them).
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          # 10.34.x has a Windows regression in its child output streaming
+          # ("readStream must be readable" during postinstall)
+          version: 10.13.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build web bundle
+        run: pnpm build
+        env:
+          VITE_API_URL: ${{ env.NERITIUM_API_URL }}
+          VITE_COVERS_PROXY_URL: ${{ env.NERITIUM_COVERS_URL }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          VITE_PARTY_RELAY_URL: ${{ vars.VITE_PARTY_RELAY_URL }}
+          # Where the app's updater reads latest.json: the repo that publishes
+          # the artifacts, resolved from github.repository so the URL is never
+          # written into the source.
+          VITE_RELEASES_MANIFEST_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/latest.json
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Configure release signing (optional)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/neritium-release.jks
+            printf 'storeFile=neritium-release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+              "$ANDROID_KEYSTORE_PASSWORD" "$ANDROID_KEY_ALIAS" "$ANDROID_KEY_PASSWORD" \
+              > android/keystore.properties
+            echo "Release keystore configured — APK will be signed."
+          else
+            echo "No ANDROID_KEYSTORE_BASE64 secret — building an unsigned release APK."
+          fi
+
+      - name: Build Android APKs (release + debug)
+        working-directory: android
+        run: ./gradlew :app:assembleRelease :app:assembleDebug --no-daemon
+
+      - name: Stage Android APK
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          apk=$(find android/app/build/outputs/apk -name '*release*.apk' | head -n1)
+          if [ -z "$apk" ]; then
+            apk=$(find android/app/build/outputs/apk -name '*.apk' | head -n1)
+          fi
+          test -n "$apk"
+          cp "$apk" "out/Neritium-${VERSION}.apk"
+          ls -lh out
+
+      - name: Upload Android asset
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: ${{ env.RELEASES_REPO }}
+          token: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          fail_on_unmatched_files: true
+          files: out/*
+
+  build-ios:
+    name: Build iOS
+    needs: prepare
+    # macos-13 was retired on 2025-12-04; macos-15-intel is its supported
+    # replacement. iOS is continue-on-error anyway.
+    runs-on: macos-15-intel
+    timeout-minutes: 60
+    # Xcode 16.4 Swift compile fails on the assistant-intent code; iOS is an
+    # unsigned side build and must not gate the manifest for everyone else
+    continue-on-error: true
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          # 10.34.x has a Windows regression in its child output streaming
+          # ("readStream must be readable" during postinstall)
+          version: 10.13.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build web renderer
+        run: pnpm build
+        env:
+          VITE_API_URL: ${{ env.NERITIUM_API_URL }}
+          VITE_COVERS_PROXY_URL: ${{ env.NERITIUM_COVERS_URL }}
+          GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.GOOGLE_OAUTH_CLIENT_ID }}
+          GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.GOOGLE_OAUTH_CLIENT_SECRET }}
+          VITE_PARTY_RELAY_URL: ${{ vars.VITE_PARTY_RELAY_URL }}
+          # Where the app's updater reads latest.json: the repo that publishes
+          # the artifacts, resolved from github.repository so the URL is never
+          # written into the source.
+          VITE_RELEASES_MANIFEST_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/latest.json
+
+      - name: Sync renderer into the iOS bundle
+        run: bash ios/sync-web.sh
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Archive app (unsigned)
+        run: |
+          xcodebuild \
+            -project ios/Neritium.xcodeproj \
+            -scheme Neritium \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath ios/build/DerivedData \
+            -archivePath ios/build/Neritium.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            archive
+
+      - name: Package unsigned IPA
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          APP="ios/build/Neritium.xcarchive/Products/Applications/Neritium.app"
+          test -d "$APP"
+          mkdir -p out Payload
+          rm -f "out/Neritium-${VERSION}-unsigned.ipa"
+          cp -R "$APP" Payload/
+          ditto -c -k --sequesterRsrc --keepParent Payload "out/Neritium-${VERSION}-unsigned.ipa"
+          rm -rf Payload
+          ls -lh out
+
+      - name: Upload iOS asset
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: ${{ env.RELEASES_REPO }}
+          token: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          fail_on_unmatched_files: true
+          files: out/*.ipa
+
+      - name: Refresh the update manifest
+        uses: ./.github/actions/refresh-manifest
+        with:
+          releases_repo: ${{ env.RELEASES_REPO }}
+          token: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          version: ${{ needs.prepare.outputs.version }}
+          tag: ${{ needs.prepare.outputs.tag }}
+          mirror_token: ${{ secrets.MANIFEST_MIRROR_TOKEN }}
+          mirror_repo: ${{ vars.LEGACY_RELEASES_REPO }}
+
+  publish-manifest:
+    name: Publish latest.json
+    # macOS/iOS are decoupled on purpose: the hosted macOS runners starve
+    # regularly, and the update feed must not wait on them. The manifest is
+    # built from the release's assets at publish time; when macOS uploads
+    # later, a manifest re-run refreshes the list.
+    needs: [prepare, build-linux, build-windows, build-android]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Read the published release
+        env:
+          RELEASES_TOKEN: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+          curl -sSf -H "Authorization: Bearer ${RELEASES_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${RELEASES_REPO}/releases/tags/${TAG}" \
+            -o release.json
+          node -e "const r=require('./release.json'); console.log(r.assets.map(a=>a.name).join('\n'))"
+
+      - name: Build latest.json and checksums
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+          node scripts/build-latest-json.mjs \
+            --release-json release.json \
+            --version "$VERSION" \
+            --repo "$RELEASES_REPO" \
+            --tag "$TAG" \
+            --out latest.json
+
+      - name: Update latest.json in the releases repository
+        env:
+          RELEASES_TOKEN: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git clone --depth 1 "https://x-access-token:${RELEASES_TOKEN}@github.com/${RELEASES_REPO}.git" releases-repo
+          cp latest.json SHA256SUMS.txt releases-repo/
+          cd releases-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest.json SHA256SUMS.txt
+          if git diff --cached --quiet; then
+            echo "latest.json already up to date"
+            exit 0
+          fi
+          git commit -m "release: ${TAG}"
+          for attempt in 1 2 3; do
+            if git push; then
+              echo "latest.json published for ${TAG}"
+              exit 0
+            fi
+            echo "push failed (attempt ${attempt}); rebasing onto the releases branch"
+            git pull --rebase --autostash
+            sleep $((attempt * 3))
+          done
+          echo "could not publish latest.json" >&2
+          exit 1
+
+      - name: Upload the checksum file to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: ${{ env.RELEASES_REPO }}
+          token: ${{ secrets.RELEASES_REPO_TOKEN || github.token }}
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          files: SHA256SUMS.txt
+
+      # Existing installs read their manifest from the legacy public releases
+      # repository. Mirroring only the pointer files there (never the artifacts)
+      # lets them find the new version; the download URLs inside latest.json
+      # still come from the publishing repo, so the URL is never written here.
+      - name: Mirror the manifest pointer for existing installs
+        env:
+          MANIFEST_MIRROR_TOKEN: ${{ secrets.MANIFEST_MIRROR_TOKEN }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+          LEGACY_RELEASES_REPO: ${{ vars.LEGACY_RELEASES_REPO }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MANIFEST_MIRROR_TOKEN:-}" ] || [ -z "$LEGACY_RELEASES_REPO" ]; then
+            echo "No legacy manifest repo or token configured; skipping"
+            exit 0
+          fi
+          git clone --depth 1 "https://x-access-token:${MANIFEST_MIRROR_TOKEN}@github.com/${LEGACY_RELEASES_REPO}.git" legacy-repo
+          cp latest.json SHA256SUMS.txt legacy-repo/
+          cd legacy-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add latest.json SHA256SUMS.txt
+          if git diff --cached --quiet; then
+            echo "legacy latest.json already up to date"
+            exit 0
+          fi
+          git commit -m "release: ${TAG}"
+          for attempt in 1 2 3; do
+            if git push; then
+              echo "legacy manifest pointer updated for ${TAG}"
+              exit 0
+            fi
+            echo "push failed (attempt ${attempt}); rebasing"
+            git pull --rebase --autostash
+            sleep $((attempt * 3))
+          done
+          echo "could not update the legacy manifest pointer" >&2
+          exit 1

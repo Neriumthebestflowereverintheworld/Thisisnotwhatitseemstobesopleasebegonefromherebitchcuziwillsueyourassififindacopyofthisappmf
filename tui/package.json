@@ -1,0 +1,40 @@
+{
+  "name": "neritium-tui",
+  "version": "0.1.3",
+  "description": "Neritium in the terminal",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "main": "./neritium-tui.mjs",
+  "bin": {
+    "neritium-tui": "neritium-tui.mjs"
+  },
+  "files": [
+    "neritium-tui.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "music",
+    "terminal",
+    "tui",
+    "player",
+    "lyrics",
+    "neritium"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Neritium/neritium-releases.git",
+    "directory": "tui"
+  },
+  "homepage": "https://neritium.xyz",
+  "bugs": {
+    "url": "https://github.com/Neritium/neritium-releases/issues"
+  }
+}

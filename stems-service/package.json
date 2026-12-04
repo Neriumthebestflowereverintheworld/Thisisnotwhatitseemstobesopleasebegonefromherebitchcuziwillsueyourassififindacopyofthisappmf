@@ -1,0 +1,15 @@
+{
+  "name": "@neritium/stems-service",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted Demucs stem separation for Neritium's STEMS_SERVICE_URL contract.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "vitest run --root .. stems-service/test/service.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

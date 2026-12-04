@@ -1,0 +1,3 @@
+# SPA fallback: share links minted by the app land on /<type>?id=<id>, which
+# has no file on disk — serve the site shell and let App.svelte route it.
+/*  /index.html  200

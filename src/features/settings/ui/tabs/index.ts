@@ -1,0 +1,15 @@
+export { PlaybackTab } from "./PlaybackTab";
+export { ShortcutsTab } from "./ShortcutsTab";
+export { AppearanceTab } from "./AppearanceTab";
+export { CustomizationTab } from "./CustomizationTab";
+export { AudioTab } from "./AudioTab";
+export { StorageTab } from "./StorageTab";
+export { AboutTab } from "./AboutTab";
+export { OverlayTab } from "./OverlayTab";
+export { DiscordTab } from "./DiscordTab";
+export { LastFmTab } from "./LastFmTab";
+export { SpotifyTab } from "./SpotifyTab";
+export { YouTubeTab } from "./YouTubeTab";
+export { DevicesTab } from "./DevicesTab";
+export { ListeningTab } from "./ListeningTab";
+export { AddonsTab } from "@/features/addons/ui/AddonsTab";

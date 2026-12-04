@@ -1,0 +1,22 @@
+{
+  "name": "@neritium/backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-hosted Neritium backend: api-worker, party relay, shared playlists, Discord bot, voice host — one Node process plus helpers.",
+  "engines": {
+    "node": ">=22.10"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "start": "node server.js",
+    "start:voice": "node ../discord-bot/voice-host/dist/voice-host.js",
+    "start:stems": "node ../stems-service/src/server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.5"
+  }
+}

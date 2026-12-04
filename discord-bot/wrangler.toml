@@ -1,0 +1,37 @@
+name = "neritium-discord-bot"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+[triggers]
+crons = ["* * * * *"]
+
+[vars]
+API_BASE = "https://api.neritium.xyz"
+RELEASES_LATEST = "https://raw.githubusercontent.com/Neritium/neritium-releases/main/latest.json"
+RELEASES_API = "https://api.github.com/repos/Neritium/neritium-releases/releases"
+CHANGELOG_CHANNEL_ID = "1574889942021046282"
+STATUS_CHANNEL_ID = "1576152616864456744"
+DOWNLOADS_CHANNEL_ID = "1576269625589501962"
+BOT_APPLICATION_ID = "1462731846218416179"
+
+[durable_objects]
+bindings = [
+  { name = "GATEWAY_DO", class_name = "GatewayDO" },
+  { name = "VOICE_BRIDGE_DO", class_name = "VoiceBridgeDO" },
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GatewayDO"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["VoiceBridgeDO"]
+
+[[kv_namespaces]]
+binding = "BOT_STATE"
+id = "d3510d77988c49e8becfcce0ed00d7fb"
+
+# Secrets (set with `npx wrangler secret put <NAME>`):
+#   DISCORD_BOT_TOKEN  — bot token
+#   DISCORD_PUBLIC_KEY — application public key (interaction signature checks)
+#   VOICE_HOST_SECRET  — shared secret for the Node voice host bridge
