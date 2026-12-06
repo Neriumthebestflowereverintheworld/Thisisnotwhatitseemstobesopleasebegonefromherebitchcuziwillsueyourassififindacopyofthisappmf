@@ -1,6 +1,6 @@
 {
   "version": "1.2.27",
-  "pub_date": "2026-12-05T00:44:31.287Z",
+  "pub_date": "2026-12-06T15:04:04.717Z",
   "notes": "Neritium 1.2.27\n\n## Changes",
   "assets": {
     "macos-arm64": {
@@ -15,18 +15,18 @@
     },
     "android": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.apk",
-      "sha256": "34469d767110f89f8e549c0569cb79c6209f0c1a8cbae28685d98cfa6d9e4800",
-      "size": 7830078
+      "sha256": "66332d042781f1840a4eaa15d6cd39293500834105c435e5751b36cb1c9d9d60",
+      "size": 7848838
     },
     "linux-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.AppImage",
-      "sha256": "328d318226f9182a07bd99db508aff9e2f517c1393141617b5b48484eaf352f8",
-      "size": 186608786
+      "sha256": "f43229a14e65a0239b547c15c25e35a725831bc517ade105f83a451915710109",
+      "size": 186628945
     },
     "linux-x64-deb": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.deb",
-      "sha256": "01b16566e7f555d3acff051fdb80363b39ae66cbc5862231c8b889563688077b",
-      "size": 140230704
+      "sha256": "2b1ba4bd7ab2eff79947f3252e42ba4536ae269b24723d7fbed0a822dd4fd2cb",
+      "size": 140245156
     },
     "macos-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.dmg",
@@ -35,8 +35,8 @@
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-Setup-1.2.27.exe",
-      "sha256": "5079233881234e78afb68e26513505f85f63ea87cb16f7aad5d90fb5e0de9ca6",
-      "size": 154460888
+      "sha256": "2f99bdabbe60302d466ce7b3af99635e7aadc377ea691da439ca39737880b00a",
+      "size": 154474032
     }
   }
 }
