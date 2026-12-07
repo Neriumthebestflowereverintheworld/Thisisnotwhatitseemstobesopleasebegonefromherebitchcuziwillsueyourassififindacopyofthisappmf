@@ -2,3 +2,4 @@
 7cf20e6f7b3e4f1ccfa500d71b0243fc23776b964177e8bb067fd35e8d0e49e4  Neritium-1.2.27.apk
 66737be9d9ffccbf4916d154b731775d1fa76bcbdf0b7cceb692f1293e2c009f  Neritium-1.2.27.AppImage
 76ff166399755cad9d5eca53e38edf95f21d416ca0da229bf39b3dc2772e5a9f  Neritium-1.2.27.deb
+a24f29f79b0ddb0bb2b461ca9e0463a4b6a6d1b46d24a28b1d8ebf9091dc0cc4  Neritium-Setup-1.2.27.exe
