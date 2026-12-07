@@ -1,8 +1,13 @@
 {
   "version": "1.2.27",
-  "pub_date": "2026-12-07T12:03:20.839Z",
+  "pub_date": "2026-12-07T12:04:57.320Z",
   "notes": "Neritium 1.2.27\n\n## Changes",
   "assets": {
+    "ios": {
+      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27-unsigned.ipa",
+      "sha256": "d29108ff795a270ce72810ea9eab94001a6a4ae898d7e6bf1fb702c34402c18b",
+      "size": 5357222
+    },
     "android": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.apk",
       "sha256": "57bda779ee500943ae4b80c72bebb4c68c508e661d4e2a956d760a90260ec9ea",
