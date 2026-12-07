@@ -1,3 +1,4 @@
+e2455a4b5500e7bd79a4269eaa54a57e8f7bc59632fc35001ff9fad9111fc3f5  Neritium-1.2.27-unsigned.ipa
 11ffcf647ac5946fe3ad28fed2c5426972c918f4c72c0a780d2bcc1a512e6b40  Neritium-1.2.27.apk
 0d8affe1e4843c8945bb43a1ea2bb5db845a64ad901de74d82853fefdbdb38b9  Neritium-1.2.27.AppImage
 8ecb88aed5c9dc6ec308e25bda2fd0b55983050b5043deb17edef4e8e0b98662  Neritium-1.2.27.deb
