@@ -1,42 +1,27 @@
 {
   "version": "1.2.27",
-  "pub_date": "2026-12-07T15:00:27.041Z",
+  "pub_date": "2026-12-07T15:50:55.808Z",
   "notes": "Neritium 1.2.27\n\n## Changes",
   "assets": {
-    "macos-arm64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27-arm64.dmg",
-      "sha256": "b988d2e40a6da77ce7ae7d5974a2a1ec38584f8a7182b5f6d6ba8e5fa704b833",
-      "size": 187259259
-    },
-    "ios": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27-unsigned.ipa",
-      "sha256": "8996d337da50c3bb7762727108f7f39bc37e7cda34e7c904c3332e44e1d7201e",
-      "size": 4790355
-    },
     "android": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.apk",
-      "sha256": "a3b495cea01c5bb946fce56b90e06e52cb5ac61654eddddb6196748da3b00806",
-      "size": 7280494
+      "sha256": "11ffcf647ac5946fe3ad28fed2c5426972c918f4c72c0a780d2bcc1a512e6b40",
+      "size": 7273674
     },
     "linux-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.AppImage",
-      "sha256": "af9a2af93410103d265a69276ffb963c2516023153ed2bb12c7b6e918df40537",
-      "size": 186067545
+      "sha256": "0d8affe1e4843c8945bb43a1ea2bb5db845a64ad901de74d82853fefdbdb38b9",
+      "size": 186059301
     },
     "linux-x64-deb": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.deb",
-      "sha256": "ce4cdf635cca7aa4a3f0b85a2de8bfe142bd2032427578cecfa21759219b7409",
-      "size": 139447652
-    },
-    "macos-x64": {
-      "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-1.2.27.dmg",
-      "sha256": "300c868e92a7535a510b7c155e3ce53bb063ca80d08f7a09873a82f39d65dab2",
-      "size": 191164297
+      "sha256": "8ecb88aed5c9dc6ec308e25bda2fd0b55983050b5043deb17edef4e8e0b98662",
+      "size": 139445404
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.27/Neritium-Setup-1.2.27.exe",
-      "sha256": "0782ba8acfc7007499b85b4803ab5ad6b7ce4501a8df6c477c668909923a04d9",
-      "size": 153963624
+      "sha256": "2fd2d35316367bdbfd7fdbaa508a5b8f3c6a1d39df4c9fda679e489fd1f8b724",
+      "size": 153961008
     }
   }
 }
