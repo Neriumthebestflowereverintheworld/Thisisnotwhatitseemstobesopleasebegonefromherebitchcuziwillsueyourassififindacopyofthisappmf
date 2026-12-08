@@ -1,12 +1,12 @@
 {
   "version": "1.2.28",
-  "pub_date": "2026-12-08T21:34:23.401Z",
+  "pub_date": "2026-12-08T21:40:43.488Z",
   "notes": "Neritium 1.2.28\n\n## Changes",
   "assets": {
     "macos-arm64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28-arm64.dmg",
-      "sha256": "fdafdaa53e22e6a5a113447fdf73c6ac0d0414ef6c0c2898a80482da762741eb",
-      "size": 185543218
+      "sha256": "86a9c32bfb2ef386a58780bd8441b0a4ceaca2fe1b9401200b7eeafa390266c7",
+      "size": 185543253
     },
     "ios": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28-unsigned.ipa",
@@ -30,8 +30,8 @@
     },
     "macos-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28.dmg",
-      "sha256": "104c63c75548fb48b4367afc5a4023947d24de9b730c46c9d87b04487a60c961",
-      "size": 189436784
+      "sha256": "394be0b44ce6c9ca263614ed9533699cf5f1b07944051623757773a8ca282f76",
+      "size": 189436544
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-Setup-1.2.28.exe",
