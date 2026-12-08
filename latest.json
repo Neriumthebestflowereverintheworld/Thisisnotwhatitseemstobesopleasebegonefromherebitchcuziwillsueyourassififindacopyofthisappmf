@@ -1,6 +1,6 @@
 {
   "version": "1.2.28",
-  "pub_date": "2026-12-08T22:14:17.501Z",
+  "pub_date": "2026-12-08T22:15:25.774Z",
   "notes": "Neritium 1.2.28\n\n## Changes",
   "assets": {
     "macos-arm64": {
@@ -35,8 +35,8 @@
     },
     "windows-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-Setup-1.2.28.exe",
-      "sha256": "05a53ff9cb1a8e955917adf71979ece23a073ecd175312fc6a669d4e51104f34",
-      "size": 152238064
+      "sha256": "472476a8fef4699286b5ccf4750c4f9c9627b2c42a5503302fc5d07c0fdb40a4",
+      "size": 152237832
     }
   }
 }
