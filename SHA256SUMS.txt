@@ -4,4 +4,4 @@ ae032842a149cd3ab27a17a1e48f72bddd4f8aa31e1f8be1b9cbc56776e94a55  Neritium-1.2.2
 3895fff6d721a3bd2fba80a63a4595f8fd595ce5793bcd3c0d457d0c70761b63  Neritium-1.2.28.AppImage
 5dba50662437683059fa008f32e65de21a535bd245c7a8de50ca38a25619da6c  Neritium-1.2.28.deb
 d7ddcde8c1b68dfa23a923f84a332f609cfe07e97ebc2c6053df995fcc03eb3e  Neritium-1.2.28.dmg
-ef2481d23b00c6cbcef172f797519cab1c7653a1c18fa234aef43948ab9e1065  Neritium-Setup-1.2.28.exe
+c44ed4cb0a91561d2ee33f3fed2fb3e6ad4afeeecba4ec6b0e50670467c9e4dc  Neritium-Setup-1.2.28.exe
