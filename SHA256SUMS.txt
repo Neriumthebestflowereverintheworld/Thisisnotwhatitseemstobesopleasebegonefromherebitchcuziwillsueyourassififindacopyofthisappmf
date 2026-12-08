@@ -1,7 +1,7 @@
-0d202c8495945ad3ecdef477d020cf5c869bf5b7f40d89b0e0cddb1937bb48ac  Neritium-1.2.28-arm64.dmg
+cb79aac3238dc14e6d41ec95fe342a8afab0ff363cae9e8ea761a0e567640975  Neritium-1.2.28-arm64.dmg
 f222eb9a358655ef289d458766a01398ff22907dc2b48aeb5b6d294be02cda26  Neritium-1.2.28-unsigned.ipa
 ae032842a149cd3ab27a17a1e48f72bddd4f8aa31e1f8be1b9cbc56776e94a55  Neritium-1.2.28.apk
 3895fff6d721a3bd2fba80a63a4595f8fd595ce5793bcd3c0d457d0c70761b63  Neritium-1.2.28.AppImage
 5dba50662437683059fa008f32e65de21a535bd245c7a8de50ca38a25619da6c  Neritium-1.2.28.deb
-d7ddcde8c1b68dfa23a923f84a332f609cfe07e97ebc2c6053df995fcc03eb3e  Neritium-1.2.28.dmg
+23f416ef89c4858cc3aeae7faccc8417bc0bce00ca5b0ea32b4ae2e6cff7d067  Neritium-1.2.28.dmg
 c44ed4cb0a91561d2ee33f3fed2fb3e6ad4afeeecba4ec6b0e50670467c9e4dc  Neritium-Setup-1.2.28.exe
