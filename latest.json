@@ -1,6 +1,6 @@
 {
   "version": "1.2.28",
-  "pub_date": "2026-12-08T21:40:43.488Z",
+  "pub_date": "2026-12-08T22:14:17.501Z",
   "notes": "Neritium 1.2.28\n\n## Changes",
   "assets": {
     "macos-arm64": {
@@ -10,23 +10,23 @@
     },
     "ios": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28-unsigned.ipa",
-      "sha256": "b84e92b1bfc73792f0a399c7c16e86a86bb638712d044d37b6e27b75d77ca2f9",
+      "sha256": "8f452b8d8efe1a8f141cc8ac9dba1c54ef743f5d58bcf75626ae64b67ff8caed",
       "size": 4792931
     },
     "android": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28.apk",
-      "sha256": "0b7b7b3891f51e5400dd4a98d09fab6ffa59196629a9e015c74acbd92a73df42",
+      "sha256": "e187a7b4c7081dc0cbc31504585d1c8af41c1b4c6703f3d5524efaf4b30aea54",
       "size": 7240501
     },
     "linux-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28.AppImage",
-      "sha256": "69053710e30cc94bc249526e39e9e5e3527c51be848f585fd3b15c1cf21c2d05",
-      "size": 184320981
+      "sha256": "0fc8a3e549f0d76b0f778621a1cdbbeb85ef5ad073b93573873737a8a22ed0d2",
+      "size": 184320985
     },
     "linux-x64-deb": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28.deb",
-      "sha256": "ccd226ef1d7498739cdbdcce712786e69b39df91a872ed307032a521c3729fbd",
-      "size": 137631124
+      "sha256": "200b2f52b5013ab99867674de4a7b1b13e5c6f619a6c48dc48d18aa9fe3b9d33",
+      "size": 137965568
     },
     "macos-x64": {
       "url": "https://github.com/Neriumthebestflowereverintheworld/Thisisnotwhatitseemstobesopleasebegonefromherebitchcuziwillsueyourassififindacopyofthisappmf/releases/download/v1.2.28/Neritium-1.2.28.dmg",
